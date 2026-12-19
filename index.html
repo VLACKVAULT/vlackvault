@@ -2024,15 +2024,13 @@
       populateAdminBrandSelect();
     });
   </script>
-    <!-- ==================== CONEXIÓN FIREBASE FIRESTORE (VLACKVAULT) ==================== -->
+    <!-- ==================== CONEXIÓN FIREBASE FIRESTORE (VLACKVAULT v2) ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
     import {
       getFirestore,
-      collection,
       doc,
       setDoc,
-      deleteDoc,
       onSnapshot
     } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
@@ -2048,57 +2046,64 @@
     const app = initializeApp(firebaseConfig);
     const db = getFirestore(app);
 
-    const PRODUCTS_COL = collection(db, "products");
-    const COMPARISONS_COL = collection(db, "comparisons");
+    // Guardamos el catálogo entero en 2 documentos únicos: más rápido y SÍ respeta borrados
+    const PRODUCTS_DOC = doc(db, "vlackvault", "products");
+    const COMPARISONS_DOC = doc(db, "vlackvault", "comparisons");
 
-    // 1. Escuchar cambios en tiempo real desde Firebase y guardarlos en localStorage
-    //    para que tu catálogo existente los pinte automáticamente.
-    onSnapshot(PRODUCTS_COL, (snapshot) => {
-      if (snapshot.empty) return;
-      const items = [];
-      snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
-      items.sort((a, b) => (b._ts || 0) - (a._ts || 0));
-      localStorage.setItem("vlackvault_products_v3", JSON.stringify(items));
-      // Avisar si ya se cargó
-      if (!window.__vvProdsLoaded) {
-        window.__vvProdsLoaded = true;
+    const origSetItem = localStorage.setItem.bind(localStorage);
+
+    // 1. Escuchar cambios desde Firebase en tiempo real
+    onSnapshot(PRODUCTS_DOC, (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      if (!Array.isArray(data.items)) return;
+
+      const remoteStr = JSON.stringify(data.items);
+      const localStr = localStorage.getItem("vlackvault_products_v3");
+      if (remoteStr !== localStr) {
+        origSetItem("vlackvault_products_v3", remoteStr);
+        if (!window.__vvSkipReload) {
+          window.__vvSkipReload = true;
+          location.reload();
+        }
       }
     });
 
-    onSnapshot(COMPARISONS_COL, (snapshot) => {
-      if (snapshot.empty) return;
-      const items = [];
-      snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
-      items.sort((a, b) => (b._ts || 0) - (a._ts || 0));
-      localStorage.setItem("vlackvault_comparisons_v3", JSON.stringify(items));
+    onSnapshot(COMPARISONS_DOC, (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      if (!Array.isArray(data.items)) return;
+
+      const remoteStr = JSON.stringify(data.items);
+      const localStr = localStorage.getItem("vlackvault_comparisons_v3");
+      if (remoteStr !== localStr) {
+        origSetItem("vlackvault_comparisons_v3", remoteStr);
+        if (!window.__vvSkipReload) {
+          window.__vvSkipReload = true;
+          location.reload();
+        }
+      }
     });
 
-    // 2. Cada vez que guardes o borres en tu Panel Admin, sincronizar con Firebase
-    const origSetItem = localStorage.setItem.bind(localStorage);
+    // 2. Cada que tú agregues, edites o BORRES en tu Panel Admin, subir la lista EXACTA a Firebase
     localStorage.setItem = function (key, value) {
       origSetItem(key, value);
-
-      if (key === "vlackvault_products_v3" || key === "vlackvault_comparisons_v3") {
-        const colRef = key === "vlackvault_products_v3" ? PRODUCTS_COL : COMPARISONS_COL;
+      if (key === "vlackvault_products_v3") {
         try {
-          const arr = JSON.parse(value);
-          if (!Array.isArray(arr)) return;
-          const now = Date.now();
-          arr.forEach((item, idx) => {
-            if (!item || !item.id) return;
-            setDoc(doc(colRef, String(item.id)), {
-              ...item,
-              _ts: item._ts || (now - idx)
-            }, { merge: true }).catch(() => {});
-          });
+          const items = JSON.parse(value);
+          if (Array.isArray(items)) {
+            setDoc(PRODUCTS_DOC, { items, updatedAt: Date.now() }).catch(() => {});
+          }
         } catch (e) {}
       }
-    };
-
-    // Función auxiliar global para borrar en la nube si se requiere
-    window.vvDeleteFromCloud = async (type, id) => {
-      const colName = type === "product" ? "products" : "comparisons";
-      await deleteDoc(doc(db, colName, String(id)));
+      if (key === "vlackvault_comparisons_v3") {
+        try {
+          const items = JSON.parse(value);
+          if (Array.isArray(items)) {
+            setDoc(COMPARISONS_DOC, { items, updatedAt: Date.now() }).catch(() => {});
+          }
+        } catch (e) {}
+      }
     };
   </script>
 </body>
