@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>VΛULT | @vlackvault — Puebla, México</title>
-  <!-- Minimalist Split-Peak Λ Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23050505'/%3E%3Cpolygon points='48.5,12 16,86 32,86 48.5,42' fill='%23ffffff'/%3E%3Cpolygon points='51.5,12 84,86 68,86 51.5,42' fill='%23ffffff'/%3E%3C/svg%3E" />
-  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -23,9 +21,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
-    /* =========================================================
-       TRUE GLOSSY OPTICAL LIQUID GLASS (DARK MONOCHROME ONLY)
-       ========================================================= */
     :root {
       --bg-obsidian: #050505;
       --text-primary: #ffffff;
@@ -64,7 +59,6 @@
     }
 
     * { box-sizing: border-box; }
-
     body {
       background-color: var(--bg-obsidian);
       color: var(--text-primary);
@@ -74,7 +68,6 @@
       min-height: 100vh;
     }
 
-    /* High-contrast monochrome light orbs & ribbons for optical refraction */
     .ambient-bg {
       position: fixed;
       inset: 0;
@@ -90,204 +83,56 @@
         linear-gradient(180deg, #070709 0%, #030304 100%);
     }
 
-    .orb {
-      position: absolute;
-      border-radius: 9999px;
-      filter: blur(70px);
-      opacity: 0.62;
-      will-change: transform;
-      animation: floatOrb 16s ease-in-out infinite alternate;
-    }
-
-    .orb-1 {
-      width: 420px; height: 420px; top: -110px; left: -90px;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.50), rgba(180, 185, 195, 0.12) 65%, transparent 75%);
-    }
-    .orb-2 {
-      width: 480px; height: 480px; top: 30%; right: -140px;
-      background: radial-gradient(circle, rgba(235, 240, 250, 0.42), rgba(120, 125, 135, 0.10) 65%, transparent 75%);
-      animation-delay: -5s;
-    }
-    .orb-3 {
-      width: 400px; height: 400px; bottom: -100px; left: 20%;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.34), rgba(90, 95, 105, 0.08) 65%, transparent 75%);
-      animation-delay: -10s;
-    }
+    .orb { position: absolute; border-radius: 9999px; filter: blur(70px); opacity: 0.62; will-change: transform; animation: floatOrb 16s ease-in-out infinite alternate; }
+    .orb-1 { width: 420px; height: 420px; top: -110px; left: -90px; background: radial-gradient(circle, rgba(255, 255, 255, 0.50), rgba(180, 185, 195, 0.12) 65%, transparent 75%); }
+    .orb-2 { width: 480px; height: 480px; top: 30%; right: -140px; background: radial-gradient(circle, rgba(235, 240, 250, 0.42), rgba(120, 125, 135, 0.10) 65%, transparent 75%); animation-delay: -5s; }
+    .orb-3 { width: 400px; height: 400px; bottom: -100px; left: 20%; background: radial-gradient(circle, rgba(255, 255, 255, 0.34), rgba(90, 95, 105, 0.08) 65%, transparent 75%); animation-delay: -10s; }
 
     @keyframes floatOrb {
       0% { transform: translate3d(0, 0, 0) scale(1); }
       100% { transform: translate3d(34px, -26px, 0) scale(1.08); }
     }
 
-    /* Core Liquid Glass Surfaces */
     .glass-surface, .glass-card {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-bg);
-      backdrop-filter: var(--backdrop-filter-val);
-      -webkit-backdrop-filter: var(--backdrop-filter-val);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-border-top);
-      border-left-color: var(--glass-border-left);
-      box-shadow: var(--glass-shadow);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+      position: relative; overflow: hidden; background: var(--glass-bg);
+      backdrop-filter: var(--backdrop-filter-val); -webkit-backdrop-filter: var(--backdrop-filter-val);
+      border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top); border-left-color: var(--glass-border-left);
+      box-shadow: var(--glass-shadow); transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-
-    .glass-card:hover {
-      border-color: var(--glass-border-hover);
-      background: var(--glass-bg-hover);
-      box-shadow: var(--glass-shadow-hover);
-      transform: translateY(-2px);
-    }
-
-    .glass-nav {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-nav-bg);
-      backdrop-filter: blur(12px) saturate(190%) brightness(1.12);
-      -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.12);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-border-top);
-      border-left-color: var(--glass-border-left);
-      box-shadow: var(--glass-shadow);
-    }
-
-    .glass-modal {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-modal-bg);
-      backdrop-filter: blur(16px) saturate(180%) brightness(1.06);
-      -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.06);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-border-top);
-      border-left-color: var(--glass-border-left);
-      box-shadow: var(--glass-shadow);
-    }
-
-    .glass-pill {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-bg);
-      backdrop-filter: var(--backdrop-filter-val);
-      -webkit-backdrop-filter: var(--backdrop-filter-val);
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-border-top);
-      border-left-color: var(--glass-border-left);
-      box-shadow: var(--glass-shadow);
-      transition: all 0.2s ease;
-    }
-
-    .glass-pill:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-    }
-
-    .glass-pill-active {
-      position: relative;
-      overflow: hidden;
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-text);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: var(--btn-primary-shadow);
-    }
-
-    .glass-input {
-      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-top-color: rgba(255, 255, 255, 0.38);
-      color: #ffffff;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
+    .glass-card:hover { border-color: var(--glass-border-hover); background: var(--glass-bg-hover); box-shadow: var(--glass-shadow-hover); transform: translateY(-2px); }
+    .glass-nav { position: relative; overflow: hidden; background: var(--glass-nav-bg); backdrop-filter: blur(12px) saturate(190%) brightness(1.12); -webkit-backdrop-filter: blur(12px) saturate(190%) brightness(1.12); border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top); border-left-color: var(--glass-border-left); box-shadow: var(--glass-shadow); }
+    .glass-modal { position: relative; overflow: hidden; background: var(--glass-modal-bg); backdrop-filter: blur(16px) saturate(180%) brightness(1.06); -webkit-backdrop-filter: blur(16px) saturate(180%) brightness(1.06); border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top); border-left-color: var(--glass-border-left); box-shadow: var(--glass-shadow); }
+    .glass-pill { position: relative; overflow: hidden; background: var(--glass-bg); backdrop-filter: var(--backdrop-filter-val); -webkit-backdrop-filter: var(--backdrop-filter-val); border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top); border-left-color: var(--glass-border-left); box-shadow: var(--glass-shadow); transition: all 0.2s ease; }
+    .glass-pill:hover { background: var(--glass-bg-hover); border-color: var(--glass-border-hover); }
+    .glass-pill-active { position: relative; overflow: hidden; background: var(--btn-primary-bg); color: var(--btn-primary-text); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: var(--btn-primary-shadow); }
+    .glass-input { background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%); border: 1px solid rgba(255, 255, 255, 0.22); border-top-color: rgba(255, 255, 255, 0.38); color: #ffffff; box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.16); }
     .glass-input::placeholder { color: #a1a1aa; }
     .glass-input:focus { outline: none; border-color: rgba(255, 255, 255, 0.58); }
-
-    .glass-btn-primary {
-      position: relative;
-      overflow: hidden;
-      background: var(--btn-primary-bg);
-      color: var(--btn-primary-text);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      box-shadow: var(--btn-primary-shadow);
-      transition: transform 0.18s ease, box-shadow 0.2s ease;
-    }
-
-    .glass-btn-primary:hover { transform: translateY(-1px); }
-
-    .glass-btn-secondary {
-      position: relative;
-      overflow: hidden;
-      background: var(--glass-bg);
-      backdrop-filter: var(--backdrop-filter-val);
-      -webkit-backdrop-filter: var(--backdrop-filter-val);
-      color: #ffffff;
-      border: 1px solid var(--glass-border);
-      border-top-color: var(--glass-border-top);
-      border-left-color: var(--glass-border-left);
-      box-shadow: var(--glass-shadow);
-      transition: all 0.2s ease;
-    }
-
-    .glass-btn-secondary:hover {
-      background: var(--glass-bg-hover);
-      border-color: var(--glass-border-hover);
-    }
-
-    /* Diagonal glossy sheen overlay */
-    .glass-surface::before,
-    .glass-card::before,
-    .glass-nav::before,
-    .glass-modal::before,
-    .glass-btn-primary::before,
-    .glass-btn-secondary::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: var(--glass-sheen);
-      z-index: 1;
-    }
-
-    .glass-surface > *,
-    .glass-card > *,
-    .glass-nav > *,
-    .glass-modal > *,
-    .glass-btn-primary > *,
-    .glass-btn-secondary > * {
-      position: relative;
-      z-index: 2;
-    }
-
+    .glass-btn-primary { position: relative; overflow: hidden; background: var(--btn-primary-bg); color: var(--btn-primary-text); border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: var(--btn-primary-shadow); }
+    .glass-btn-secondary { position: relative; overflow: hidden; background: var(--glass-bg); backdrop-filter: var(--backdrop-filter-val); -webkit-backdrop-filter: var(--backdrop-filter-val); color: #ffffff; border: 1px solid var(--glass-border); border-top-color: var(--glass-border-top); border-left-color: var(--glass-border-left); box-shadow: var(--glass-shadow); }
+    .glass-surface::before, .glass-card::before, .glass-nav::before, .glass-modal::before, .glass-btn-primary::before, .glass-btn-secondary::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--glass-sheen); z-index: 1; }
+    .glass-surface > *, .glass-card > *, .glass-nav > *, .glass-modal > *, .glass-btn-primary > *, .glass-btn-secondary > * { position: relative; z-index: 2; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px) scale(0.985); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px) scale(0.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
     .animate-fade { animation: fadeUp 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   </style>
 </head>
 <body class="antialiased selection:bg-white selection:text-black">
-  <!-- Ambient Light Orbs -->
   <div class="ambient-bg" aria-hidden="true">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
   </div>
 
-  <!-- ==================== 1. FLOATING LIQUID GLASS HEADER ==================== -->
+  <!-- HEADER -->
   <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6">
     <nav class="max-w-7xl mx-auto h-14 sm:h-16 px-4 sm:px-6 rounded-full glass-nav flex items-center justify-between gap-3">
-      <!-- Brand Logo (Λ mobile / VΛULT desktop) -->
       <a href="#inicio" class="flex items-center gap-2 shrink-0 text-white" aria-label="VΛULT Inicio">
-        <!-- Standalone Λ (Mobile) -->
         <svg class="w-7 h-7 sm:hidden" viewBox="0 0 100 100" fill="none">
           <polygon points="48.5,10 14,88 30,88 48.5,40" fill="currentColor" />
           <polygon points="51.5,10 86,88 70,88 51.5,40" fill="currentColor" />
         </svg>
-        <!-- Full Wordmark VΛULT (Desktop) -->
         <svg class="hidden sm:block h-6 w-auto" viewBox="0 0 260 56" fill="none">
           <polygon points="6,10 19,10 31,40 43,10 56,10 36,52 26,52" fill="currentColor" />
           <polygon points="88,4 61,52 75,52 88,24" fill="currentColor" />
@@ -298,7 +143,6 @@
         </svg>
       </a>
 
-      <!-- Navigation Links -->
       <div class="hidden md:flex items-center gap-6 text-[11px] font-bold uppercase tracking-[0.2em] text-neutral-300">
         <a href="#inicio" class="hover:text-white transition">Inicio</a>
         <a href="#catalogo" class="hover:text-white transition">Catálogo</a>
@@ -306,27 +150,15 @@
         <a href="#contacto" class="hover:text-white transition">Contacto</a>
       </div>
 
-      <!-- Right Actions: Instagram + Cart (NO Theme Toggle) -->
       <div class="flex items-center gap-2 sm:gap-2.5">
-        <a
-          href="https://instagram.com/vlackvault"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-btn-secondary flex items-center justify-center"
-          aria-label="Instagram @vlackvault"
-        >
+        <a href="https://instagram.com/vlackvault" target="_blank" rel="noopener noreferrer" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full glass-btn-secondary flex items-center justify-center" aria-label="Instagram @vlackvault">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
         </a>
-        <button
-          id="openCartBtn"
-          type="button"
-          class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-wider"
-          aria-label="Abrir carrito"
-        >
+        <button id="openCartBtn" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-wider" aria-label="Abrir carrito">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -338,35 +170,25 @@
     </nav>
   </header>
 
-  <!-- ==================== 2. HERO / INICIO ==================== -->
+  <!-- HERO -->
   <section id="inicio" class="pt-28 sm:pt-36 pb-14 sm:pb-20 px-4 sm:px-6">
     <div class="max-w-5xl mx-auto">
       <div class="glass-surface rounded-[2.25rem] px-6 py-12 sm:px-12 sm:py-16 text-center">
-        <!-- Subtle Split-Λ Watermark -->
         <svg class="pointer-events-none select-none absolute -right-12 -bottom-16 w-72 h-72 sm:w-96 sm:h-96 text-white/[0.03]" viewBox="0 0 100 100" fill="none">
           <polygon points="48.5,6 10,94 28,94 48.5,38" fill="currentColor" />
           <polygon points="51.5,6 90,94 72,94 51.5,38" fill="currentColor" />
         </svg>
-
         <div class="flex flex-col items-center">
-          <!-- Hero Emblem Λ -->
           <div class="w-20 h-20 sm:w-24 sm:h-24 rounded-full glass-pill flex items-center justify-center mb-6">
             <svg class="w-10 h-10 sm:w-12 sm:h-12 text-white" viewBox="0 0 100 100" fill="none">
               <polygon points="48.5,10 14,88 30,88 48.5,40" fill="currentColor" />
               <polygon points="51.5,10 86,88 70,88 51.5,40" fill="currentColor" />
             </svg>
           </div>
-
           <div class="flex flex-wrap items-center justify-center gap-2 mb-6">
-            <span class="px-3.5 py-1.5 rounded-full glass-pill text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-200">
-              PUEBLA, MÉXICO
-            </span>
-            <span class="px-3.5 py-1.5 rounded-full glass-pill-active text-[11px] font-bold uppercase tracking-[0.18em]">
-              Envíos a todo el mundo
-            </span>
+            <span class="px-3.5 py-1.5 rounded-full glass-pill text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-200">PUEBLA, MÉXICO</span>
+            <span class="px-3.5 py-1.5 rounded-full glass-pill-active text-[11px] font-bold uppercase tracking-[0.18em]">Envíos a todo el mundo</span>
           </div>
-
-          <!-- Full Wordmark VΛULT -->
           <svg class="h-10 sm:h-14 w-auto text-white mb-6" viewBox="0 0 260 56" fill="none">
             <polygon points="6,10 19,10 31,40 43,10 56,10 36,52 26,52" fill="currentColor" />
             <polygon points="88,4 61,52 75,52 88,24" fill="currentColor" />
@@ -375,26 +197,14 @@
             <polygon points="187,10 200,10 200,42 222,42 222,52 187,52" fill="currentColor" />
             <polygon points="218,10 258,10 258,20 244,20 244,52 232,52 232,20 218,20" fill="currentColor" />
           </svg>
-
-          <!-- Authentic Brand Introduction -->
           <p class="max-w-2xl text-sm sm:text-lg text-neutral-200 leading-relaxed mb-8">
             Manejamos <strong class="text-white">los mejores lotes del mercado de reps</strong>, seleccionados por sus <strong class="text-white">materiales, costuras y acabados reales</strong>. Atención directa desde <strong class="text-white">PUEBLA, MÉXICO</strong> con <strong class="text-white">envíos a todo el mundo</strong>.
           </p>
-
-          <!-- CTA Buttons -->
           <div class="flex flex-wrap items-center justify-center gap-3 w-full sm:w-auto">
-            <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">
-              EXPLORAR CATÁLOGO
-            </a>
-            <a href="#reps-vs-retail" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-btn-secondary text-xs font-bold uppercase tracking-[0.2em]">
-              REPS VS RETAIL
-            </a>
-            <a id="heroWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full glass-pill text-xs font-semibold uppercase tracking-[0.18em] text-neutral-100">
-              WHATSAPP DIRECTO
-            </a>
+            <a href="#catalogo" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">EXPLORAR CATÁLOGO</a>
+            <a href="#reps-vs-retail" class="w-full sm:w-auto px-7 py-3.5 rounded-full glass-btn-secondary text-xs font-bold uppercase tracking-[0.2em]">REPS VS RETAIL</a>
+            <a id="heroWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center px-7 py-3.5 rounded-full glass-pill text-xs font-semibold uppercase tracking-[0.18em] text-neutral-100">WHATSAPP DIRECTO</a>
           </div>
-
-          <!-- Stats Row: ONLY 2 centered glass cards -->
           <div class="grid grid-cols-2 gap-3 sm:gap-6 mt-10 w-full max-w-md mx-auto">
             <div class="rounded-2xl glass-pill py-4 px-3">
               <p class="text-lg sm:text-2xl font-extrabold text-white">TOP</p>
@@ -410,104 +220,68 @@
     </div>
   </section>
 
-  <!-- ==================== 3. CATÁLOGO (2-LEVEL FILTER) ==================== -->
+  <!-- CATALOG -->
   <section id="catalogo" class="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
       <div>
         <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-neutral-400">Catálogo</span>
         <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1">Explora por marca y modelo</h2>
       </div>
-      <!-- Search Bar -->
       <div class="w-full md:w-72 relative">
         <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
-        <input
-          id="catalogSearchInput"
-          type="text"
-          placeholder="Buscar modelo o marca..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-full glass-input text-sm text-white placeholder-neutral-400"
-        />
+        <input id="catalogSearchInput" type="text" placeholder="Buscar modelo o marca..." class="w-full pl-10 pr-4 py-2.5 rounded-full glass-input text-sm text-white placeholder-neutral-400" />
       </div>
     </div>
-
-    <!-- Level 1: Brands -->
     <div class="mb-4">
       <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-neutral-400 mb-2">1. Selecciona una marca</p>
       <div id="brandFilterRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
     </div>
-
-    <!-- Level 2: Models -->
     <div id="modelFilterWrapper" class="hidden mb-7 animate-fade">
       <p class="text-[10px] font-bold uppercase tracking-[0.22em] text-neutral-400 mb-2">2. Selecciona un modelo</p>
       <div id="modelFilterRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
     </div>
-
-    <!-- Count & Reset -->
     <div class="flex items-center justify-between mb-6 text-xs text-neutral-400">
       <span id="catalogCountText">Mostrando productos</span>
       <button id="resetFiltersBtn" type="button" class="hidden underline text-white hover:text-neutral-300">Limpiar filtros</button>
     </div>
-
-    <!-- Products Grid -->
     <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
   </section>
 
-  <!-- ==================== 4. REPS VS RETAIL SECTION (NO SLIDER) ==================== -->
+  <!-- REPS VS RETAIL -->
   <section id="reps-vs-retail" class="py-14 sm:py-20 px-4 sm:px-6 max-w-7xl mx-auto">
     <div class="mb-10">
       <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-neutral-400">Comparativas Reales</span>
       <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-white mt-1">Reps vs Retail</h2>
-      <p class="text-sm text-neutral-300 mt-2 max-w-2xl">
-        Fotos directas lado a lado de nuestros lotes frente al par de tienda. Toca cualquier comparativa para abrir la galería completa (hasta 20 fotos) con zoom.
-      </p>
+      <p class="text-sm text-neutral-300 mt-2 max-w-2xl">Fotos directas lado a lado de nuestros lotes frente al par de tienda. Toca cualquier comparativa para abrir la galería completa (hasta 20 fotos) con zoom.</p>
     </div>
-
     <div id="comparisonGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
   </section>
 
-  <!-- ==================== 6. CONTACTO ==================== -->
+  <!-- CONTACTO -->
   <section id="contacto" class="py-14 sm:py-20 px-4 sm:px-6 max-w-5xl mx-auto">
     <div class="glass-surface rounded-[2rem] p-6 sm:p-10 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
       <div class="space-y-4">
         <span class="text-[11px] font-bold uppercase tracking-[0.25em] text-neutral-400">Contacto Directo</span>
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white">¿Buscas un par o talla específica?</h2>
-        <p class="text-sm text-neutral-300 leading-relaxed">
-          Mándanos mensaje directo por WhatsApp o Instagram. Confirmamos disponibilidad del lote, te enviamos fotos y videos antes de enviar y coordinamos tu envío desde <strong class="text-white">PUEBLA, MÉXICO</strong> a cualquier parte del mundo.
-        </p>
+        <p class="text-sm text-neutral-300 leading-relaxed">Mándanos mensaje directo por WhatsApp o Instagram. Confirmamos disponibilidad del lote, te enviamos fotos y videos antes de enviar y coordinamos tu envío desde <strong class="text-white">PUEBLA, MÉXICO</strong> a cualquier parte del mundo.</p>
         <div class="flex flex-wrap gap-3 pt-2">
-          <a id="contactWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.18em]">
-            WhatsApp: 231-231-04-35
-          </a>
-          <a href="https://instagram.com/vlackvault" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full glass-btn-secondary text-xs font-bold uppercase tracking-[0.18em]">
-            Instagram @vlackvault
-          </a>
+          <a id="contactWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.18em]">WhatsApp: 231-231-04-35</a>
+          <a href="https://instagram.com/vlackvault" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full glass-btn-secondary text-xs font-bold uppercase tracking-[0.18em]">Instagram @vlackvault</a>
         </div>
       </div>
-
       <div class="rounded-2xl glass-pill p-6 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <span class="text-xs uppercase tracking-widest text-neutral-400">Ubicación</span>
-          <span class="text-sm font-bold text-white">PUEBLA, MÉXICO</span>
-        </div>
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <span class="text-xs uppercase tracking-widest text-neutral-400">Envíos</span>
-          <span class="text-sm font-bold text-white">A todo el mundo</span>
-        </div>
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <span class="text-xs uppercase tracking-widest text-neutral-400">WhatsApp</span>
-          <span class="text-sm font-bold text-white">231-231-04-35</span>
-        </div>
-        <div class="flex items-center justify-between">
-          <span class="text-xs uppercase tracking-widest text-neutral-400">Instagram</span>
-          <span class="text-sm font-bold text-white">@vlackvault</span>
-        </div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="text-xs uppercase tracking-widest text-neutral-400">Ubicación</span><span class="text-sm font-bold text-white">PUEBLA, MÉXICO</span></div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="text-xs uppercase tracking-widest text-neutral-400">Envíos</span><span class="text-sm font-bold text-white">A todo el mundo</span></div>
+        <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="text-xs uppercase tracking-widest text-neutral-400">WhatsApp</span><span class="text-sm font-bold text-white">231-231-04-35</span></div>
+        <div class="flex items-center justify-between"><span class="text-xs uppercase tracking-widest text-neutral-400">Instagram</span><span class="text-sm font-bold text-white">@vlackvault</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ==================== FOOTER ==================== -->
+  <!-- FOOTER -->
   <footer class="px-4 sm:px-6 pb-8 pt-6">
     <div class="max-w-7xl mx-auto glass-surface rounded-3xl px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-3">
@@ -515,9 +289,7 @@
           <polygon points="48.5,10 14,88 30,88 48.5,40" fill="currentColor" />
           <polygon points="51.5,10 86,88 70,88 51.5,40" fill="currentColor" />
         </svg>
-        <p class="text-xs text-neutral-300">
-          © <span id="footerYear"></span> <strong class="text-white">VΛULT</strong> · PUEBLA, MÉXICO · Envíos a todo el mundo
-        </p>
+        <p class="text-xs text-neutral-300">© <span id="footerYear"></span> <strong class="text-white">VΛULT</strong> · PUEBLA, MÉXICO · Envíos a todo el mundo</p>
       </div>
       <div class="flex items-center gap-5 text-xs text-neutral-300">
         <a href="https://instagram.com/vlackvault" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Instagram</a>
@@ -527,18 +299,11 @@
     </div>
   </footer>
 
-  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <!-- PRODUCT MODAL -->
   <div id="productDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6">
     <div class="relative w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-[2rem] glass-modal animate-fade">
-      <button
-        id="closeProductModalBtn"
-        type="button"
-        aria-label="Cerrar producto"
-        class="sticky top-3 float-right mr-3 z-20 w-10 h-10 rounded-full glass-btn-secondary flex items-center justify-center text-xl leading-none"
-      >&times;</button>
-
+      <button id="closeProductModalBtn" type="button" aria-label="Cerrar producto" class="sticky top-3 float-right mr-3 z-20 w-10 h-10 rounded-full glass-btn-secondary flex items-center justify-center text-xl leading-none">&times;</button>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 sm:p-7 clear-both">
-        <!-- Media Gallery -->
         <div class="space-y-3">
           <div class="relative aspect-square rounded-2xl overflow-hidden bg-black/50 border border-white/15 flex items-center justify-center">
             <img id="pdMainImg" src="" alt="Producto" class="w-full h-full object-cover" />
@@ -549,8 +314,6 @@
           </div>
           <div id="pdThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
         </div>
-
-        <!-- Info -->
         <div class="flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex flex-wrap gap-2">
@@ -568,39 +331,23 @@
               <div id="pdSizes" class="flex flex-wrap gap-2"></div>
             </div>
           </div>
-
-          <button id="pdAddToCartBtn" type="button" class="w-full py-3.5 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">
-            Agregar al carrito
-          </button>
+          <button id="pdAddToCartBtn" type="button" class="w-full py-3.5 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">Agregar al carrito</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== COMPARISON LIGHTBOX MODAL ==================== -->
+  <!-- LIGHTBOX -->
   <div id="compareLightboxModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/90 backdrop-blur-xl p-3 sm:p-6">
-    <button
-      id="closeCompareLightboxBtn"
-      type="button"
-      aria-label="Cerrar visor"
-      class="absolute top-4 right-4 z-20 w-11 h-11 rounded-full glass-btn-secondary flex items-center justify-center text-2xl leading-none"
-    >&times;</button>
-
+    <button id="closeCompareLightboxBtn" type="button" aria-label="Cerrar visor" class="absolute top-4 right-4 z-20 w-11 h-11 rounded-full glass-btn-secondary flex items-center justify-center text-2xl leading-none">&times;</button>
     <div class="w-full max-w-6xl max-h-[92vh] glass-modal rounded-[2rem] p-4 sm:p-6 flex flex-col gap-3">
       <div class="relative flex-1 overflow-auto rounded-2xl border border-white/15 bg-black/60 flex items-center justify-center min-h-[260px]">
-        <img
-          id="lbImg"
-          src=""
-          alt="Comparativa Reps vs Retail"
-          class="max-w-full max-h-[65vh] object-contain transition-transform duration-200 cursor-zoom-in select-none"
-        />
+        <img id="lbImg" src="" alt="Comparativa Reps vs Retail" class="max-w-full max-h-[65vh] object-contain transition-transform duration-200 cursor-zoom-in select-none" />
         <button id="lbPrevBtn" type="button" aria-label="Anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-btn-secondary items-center justify-center text-xl z-10">&lsaquo;</button>
         <button id="lbNextBtn" type="button" aria-label="Siguiente" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full glass-btn-secondary items-center justify-center text-xl z-10">&rsaquo;</button>
         <span id="lbCounter" class="hidden absolute top-3 left-3 px-3 py-1 rounded-full glass-pill text-xs font-bold text-white z-10">1 / 1</span>
       </div>
-
       <div id="lbThumbnails" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
-
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
         <div>
           <span id="lbBatch" class="hidden inline-block px-2.5 py-0.5 mb-1 rounded-full glass-pill-active text-[10px] font-bold uppercase tracking-[0.18em]"></span>
@@ -612,7 +359,7 @@
     </div>
   </div>
 
-  <!-- ==================== 5. SHOPPING CART DRAWER ==================== -->
+  <!-- CART -->
   <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm">
     <aside class="absolute right-3 top-3 bottom-3 w-[calc(100%-24px)] max-w-md glass-modal rounded-[2rem] flex flex-col overflow-hidden">
       <div class="p-5 border-b border-white/12 flex items-center justify-between">
@@ -622,49 +369,26 @@
         </div>
         <button id="closeCartBtn" type="button" aria-label="Cerrar carrito" class="w-9 h-9 rounded-full glass-btn-secondary text-xl leading-none flex items-center justify-center">&times;</button>
       </div>
-
       <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
-
       <div class="p-5 border-t border-white/12 bg-black/30 space-y-3">
         <div>
           <label for="cartDestinationInput" class="block text-[10px] font-bold uppercase tracking-wider text-neutral-400 mb-1.5">Ciudad / País y Código Postal (opcional)</label>
-          <input
-            id="cartDestinationInput"
-            type="text"
-            placeholder="Ej. Puebla, México · CP 72000"
-            class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs placeholder-neutral-500"
-          />
+          <input id="cartDestinationInput" type="text" placeholder="Ej. Puebla, México · CP 72000" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs placeholder-neutral-500" />
         </div>
         <div class="space-y-1.5 pt-1">
           <div class="flex items-center justify-between">
             <span class="text-xs uppercase tracking-widest text-neutral-400">Subtotal (sin envío)</span>
             <span id="cartSubtotal" class="text-xl font-extrabold text-white">$0 MXN</span>
           </div>
-          <p class="text-[11px] text-neutral-400 leading-snug">
-            Envío: <span class="text-neutral-200 font-semibold">Por cotizar</span> (depende de país, peso y dimensiones)
-          </p>
+          <p class="text-[11px] text-neutral-400 leading-snug">Envío: <span class="text-neutral-200 font-semibold">Por cotizar</span> (depende de país, peso y dimensiones)</p>
         </div>
-        <a
-          id="whatsapp-order-btn"
-          href="#"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="w-full py-3.5 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center text-center"
-        >
-          Pedir por WhatsApp
-        </a>
-        <button
-          id="copy-order-btn"
-          type="button"
-          class="w-full py-3 rounded-full glass-btn-secondary text-xs font-bold uppercase tracking-[0.18em]"
-        >
-          Copiar pedido
-        </button>
+        <a id="whatsapp-order-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em] flex items-center justify-center text-center">Pedir por WhatsApp</a>
+        <button id="copy-order-btn" type="button" class="w-full py-3 rounded-full glass-btn-secondary text-xs font-bold uppercase tracking-[0.18em]">Copiar pedido</button>
       </div>
     </aside>
   </div>
 
-  <!-- ==================== 7. ADMIN LOGIN MODAL ==================== -->
+  <!-- ADMIN LOGIN -->
   <div id="adminLoginModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-lg p-4">
     <div class="w-full max-w-sm rounded-[2rem] glass-modal p-6 sm:p-7 animate-fade">
       <div class="flex items-center justify-between mb-6">
@@ -677,7 +401,6 @@
         </div>
         <button id="closeAdminLoginBtn" type="button" class="w-8 h-8 rounded-full glass-btn-secondary text-lg leading-none flex items-center justify-center">&times;</button>
       </div>
-
       <form id="adminLoginForm" class="space-y-4">
         <div>
           <label for="adminEmailInput" class="block text-[11px] uppercase tracking-wider text-neutral-400 mb-1">Correo electrónico</label>
@@ -688,17 +411,14 @@
           <input id="adminPassInput" type="password" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl glass-input text-sm" />
         </div>
         <p id="adminLoginError" class="hidden text-xs text-red-400 font-medium">Acceso denegado: correo o contraseña incorrectos</p>
-        <button type="submit" class="w-full py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">
-          Entrar
-        </button>
+        <button type="submit" class="w-full py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">Entrar</button>
       </form>
     </div>
   </div>
 
-  <!-- ==================== ADMIN DASHBOARD MODAL ==================== -->
+  <!-- ADMIN PANEL -->
   <div id="adminPanelModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/85 backdrop-blur-xl p-2 sm:p-5">
     <div class="w-full max-w-6xl h-[92vh] rounded-[2rem] glass-modal flex flex-col overflow-hidden">
-      <!-- Top Bar -->
       <div class="px-5 py-4 border-b border-white/12 flex flex-wrap items-center justify-between gap-3 bg-black/30">
         <div class="flex items-center gap-3">
           <svg class="w-6 h-6 text-white" viewBox="0 0 100 100" fill="none">
@@ -717,7 +437,6 @@
         </div>
       </div>
 
-      <!-- TAB 1: PRODUCTS -->
       <div id="adminProductsTab" class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5">
           <div class="rounded-2xl glass-pill p-5 space-y-4">
@@ -728,38 +447,17 @@
             <form id="productForm" class="space-y-3">
               <input type="hidden" id="prodEditId" />
               <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Marca</label>
-                  <select id="prodBrand" required class="w-full px-3 py-2.5 rounded-xl glass-input text-xs bg-neutral-900"></select>
-                </div>
-                <div>
-                  <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Modelo</label>
-                  <select id="prodModel" required class="w-full px-3 py-2.5 rounded-xl glass-input text-xs bg-neutral-900"></select>
-                </div>
+                <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Marca</label><select id="prodBrand" required class="w-full px-3 py-2.5 rounded-xl glass-input text-xs bg-neutral-900"></select></div>
+                <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Modelo</label><select id="prodModel" required class="w-full px-3 py-2.5 rounded-xl glass-input text-xs bg-neutral-900"></select></div>
               </div>
-              <div>
-                <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Nombre del producto</label>
-                <input id="prodName" type="text" required placeholder="Ej. Air Jordan 4 Black Cat GX" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" />
-              </div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Nombre del producto</label><input id="prodName" type="text" required placeholder="Ej. Air Jordan 4 Black Cat GX" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" /></div>
               <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Precio (MXN)</label>
-                  <input id="prodPrice" type="number" min="1" required placeholder="2400" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" />
-                </div>
-                <div>
-                  <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Tallas (comas)</label>
-                  <input id="prodSizes" type="text" required placeholder="25, 26, 27, 28, 29" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" />
-                </div>
+                <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Precio (MXN)</label><input id="prodPrice" type="number" min="1" required placeholder="2400" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" /></div>
+                <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Tallas (comas)</label><input id="prodSizes" type="text" required placeholder="25, 26, 27, 28, 29" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" /></div>
               </div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Descripción / Detalles del lote</label><textarea id="prodDesc" rows="2" placeholder="Materiales, caja, agujetas extra, observaciones..." class="w-full px-3.5 py-2 rounded-xl glass-input text-xs resize-none"></textarea></div>
               <div>
-                <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Descripción / Detalles del lote</label>
-                <textarea id="prodDesc" rows="2" placeholder="Materiales, caja, agujetas extra, observaciones..." class="w-full px-3.5 py-2 rounded-xl glass-input text-xs resize-none"></textarea>
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[10px] uppercase tracking-wider text-neutral-400">Fotos (JPG, PNG, WEBP)</label>
-                  <span id="prodImgCount" class="text-[10px] text-neutral-300">0 / 20 fotos</span>
-                </div>
+                <div class="flex items-center justify-between mb-1"><label class="text-[10px] uppercase tracking-wider text-neutral-400">Fotos (JPG, PNG, WEBP)</label><span id="prodImgCount" class="text-[10px] text-neutral-300">0 / 20 fotos</span></div>
                 <input id="prodImagesInput" type="file" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="block w-full text-xs text-neutral-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-white file:text-black cursor-pointer mb-2" />
                 <div class="flex gap-2">
                   <input id="prodImageUrl" type="url" placeholder="O pega un enlace de imagen" class="flex-1 px-3 py-2 rounded-xl glass-input text-xs placeholder-neutral-400" />
@@ -773,9 +471,7 @@
                 <input id="prodVideoInput" type="file" accept="video/mp4,video/webm,video/quicktime" class="block w-full text-xs text-neutral-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-white/15 file:text-white cursor-pointer" />
                 <p id="prodVideoStatus" class="hidden text-[10px] text-emerald-400 mt-1"></p>
               </div>
-              <button type="submit" class="w-full py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">
-                Guardar Producto
-              </button>
+              <button type="submit" class="w-full py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">Guardar Producto</button>
             </form>
           </div>
         </div>
@@ -785,7 +481,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: REPS VS RETAIL -->
       <div id="adminCompareTab" class="hidden flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5">
           <div class="rounded-2xl glass-pill p-5 space-y-4">
@@ -795,23 +490,11 @@
             </div>
             <form id="compareForm" class="space-y-3">
               <input type="hidden" id="compEditId" />
+              <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Título</label><input id="compTitle" type="text" required placeholder="Ej. ON Cloud — GX Batch vs Retail" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" /></div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Etiqueta de lote</label><input id="compBatch" type="text" placeholder="Ej. GX BATCH vs RETAIL" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" /></div>
+              <div><label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Notas</label><textarea id="compNotes" rows="2" placeholder="Diferencias en malla, suela, costuras o forma..." class="w-full px-3.5 py-2 rounded-xl glass-input text-xs resize-none"></textarea></div>
               <div>
-                <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Título</label>
-                <input id="compTitle" type="text" required placeholder="Ej. ON Cloud — GX Batch vs Retail" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" />
-              </div>
-              <div>
-                <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Etiqueta de lote</label>
-                <input id="compBatch" type="text" placeholder="Ej. GX BATCH vs RETAIL" class="w-full px-3.5 py-2.5 rounded-xl glass-input text-xs" />
-              </div>
-              <div>
-                <label class="block text-[10px] uppercase tracking-wider text-neutral-400 mb-1">Notas</label>
-                <textarea id="compNotes" rows="2" placeholder="Diferencias en malla, suela, costuras o forma..." class="w-full px-3.5 py-2 rounded-xl glass-input text-xs resize-none"></textarea>
-              </div>
-              <div>
-                <div class="flex items-center justify-between mb-1">
-                  <label class="text-[10px] uppercase tracking-wider text-neutral-400">Fotos (hasta 20)</label>
-                  <span id="compImgCount" class="text-[10px] text-neutral-300">0 / 20 fotos</span>
-                </div>
+                <div class="flex items-center justify-between mb-1"><label class="text-[10px] uppercase tracking-wider text-neutral-400">Fotos (hasta 20)</label><span id="compImgCount" class="text-[10px] text-neutral-300">0 / 20 fotos</span></div>
                 <input id="compImagesInput" type="file" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="block w-full text-xs text-neutral-300 file:mr-2 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-white file:text-black cursor-pointer mb-2" />
                 <div class="flex gap-2">
                   <input id="compImageUrl" type="url" placeholder="O pega un enlace de imagen" class="flex-1 px-3 py-2 rounded-xl glass-input text-xs placeholder-neutral-400" />
@@ -819,9 +502,7 @@
                 </div>
                 <div id="compImagesPreview" class="flex flex-wrap gap-2 mt-2"></div>
               </div>
-              <button type="submit" class="w-full py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">
-                Guardar Comparativa
-              </button>
+              <button type="submit" class="w-full py-3 rounded-full glass-btn-primary text-xs font-bold uppercase tracking-[0.2em]">Guardar Comparativa</button>
             </form>
           </div>
         </div>
@@ -833,15 +514,12 @@
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full glass-pill-active text-xs font-bold uppercase tracking-wider shadow-2xl"></div>
 
-  <!-- ==================== PURE VANILLA JAVASCRIPT ==================== -->
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       "use strict";
 
-      // ---------- CONFIG & CREDENTIALS ----------
       const ADMIN_EMAIL = "ipues129@gmail.com";
       const ADMIN_PASS = "Compadres!12";
       const WA_PHONE = "522312310435";
@@ -849,322 +527,97 @@
       const STORAGE_COMPARISONS_KEY = "vlackvault_comparisons_v3";
       const STORAGE_CART_KEY = "vlackvault_cart_v3";
 
-      // Complete 2-Level Catalog Hierarchy (Marca -> Modelos)
       const CATALOG_TREE = {
-        "Jordan": [
-          "Air Jordan 1", "Air Jordan 3", "Air Jordan 4", "Air Jordan 5",
-          "Air Jordan 6", "Air Jordan 7", "Air Jordan 8", "Air Jordan 9",
-          "Air Jordan 10", "Air Jordan 11", "Air Jordan 12", "Air Jordan 13",
-          "Air Jordan 14", "Air Jordan 17", "TS Jumpman Jack"
-        ],
-        "Nike": [
-          "Dunk", "Air Force 1", "Air Max", "Sacai 3.0", "NK Moon Shoe",
-          "Nike Mind", "NK Mars Yard", "NK Air Foamposite One", "NK Air Yeezy 2",
-          "NK React x Rejuven8", "NOCTA x Nike", "Nike Zoom",
-          "Nike P-6000 Initiator Running", "Nike Shox TLX", "G.T. Cut",
-          "Ja 3 Scratch EP", "MAX Batch Kyrie 5678",
-          "Kobe 4", "Kobe 5", "Kobe 6", "Kobe 8", "Kobe 9", "Kobe 11",
-          "Kobe Offcourt Slide"
-        ],
-        "Adidas": [
-          "AD Sambas", "AD Adipista", "AD Campus", "AD x Bad Bunny",
-          "AD x Pharrell Adistar Jellyfish", "AD Ultra Boost", "UB Utrl Boost",
-          "AD Boston", "Adidas Superstar 2"
-        ],
-        "Yeezy": [
-          "Yeezy Slide", "Yeezy Foam Runner", "Yeezy Boost 350",
-          "Yeezy 500", "Yeezy 700"
-        ],
-        "New Balance": [
-          "New Balance 993", "New Balance 992", "New Balance 990/991",
-          "New Balance 9060", "New Balance 550", "New Balance 530",
-          "New Balance 2002", "New Balance 1906", "New Balance 1000",
-          "New Balance 2000", "New Balance 204L"
-        ],
-        "Designer / Lujo": [
-          "LV Shoes", "Dior", "Hermès", "Margiela", "Rick Owens",
-          "Balenciaga", "Bottega Veneta", "Alexander McQueen", "Prada",
-          "Miu Miu", "Lanvin", "Golden Goose", "Off-White",
-          "Maison Mihara Yasuhiro"
-        ],
-        "Otras Marcas": [
-          "ASICS", "Puma", "UGG", "Bape STA", "Birkenstock", "ON Cloud",
-          "Timberland", "xVESSEL", "Alo", "Children's Shoes", "Slippers"
-        ]
+        "Jordan": ["Air Jordan 1", "Air Jordan 3", "Air Jordan 4", "Air Jordan 5", "Air Jordan 6", "Air Jordan 7", "Air Jordan 8", "Air Jordan 9", "Air Jordan 10", "Air Jordan 11", "Air Jordan 12", "Air Jordan 13", "Air Jordan 14", "Air Jordan 17", "TS Jumpman Jack"],
+        "Nike": ["Dunk", "Air Force 1", "Air Max", "Sacai 3.0", "NK Moon Shoe", "Nike Mind", "NK Mars Yard", "NK Air Foamposite One", "NK Air Yeezy 2", "NK React x Rejuven8", "NOCTA x Nike", "Nike Zoom", "Nike P-6000 Initiator Running", "Nike Shox TLX", "G.T. Cut", "Ja 3 Scratch EP", "MAX Batch Kyrie 5678", "Kobe 4", "Kobe 5", "Kobe 6", "Kobe 8", "Kobe 9", "Kobe 11", "Kobe Offcourt Slide"],
+        "Adidas": ["AD Sambas", "AD Adipista", "AD Campus", "AD x Bad Bunny", "AD x Pharrell Adistar Jellyfish", "AD Ultra Boost", "UB Utrl Boost", "AD Boston", "Adidas Superstar 2"],
+        "Yeezy": ["Yeezy Slide", "Yeezy Foam Runner", "Yeezy Boost 350", "Yeezy 500", "Yeezy 700"],
+        "New Balance": ["New Balance 993", "New Balance 992", "New Balance 990/991", "New Balance 9060", "New Balance 550", "New Balance 530", "New Balance 2002", "New Balance 1906", "New Balance 1000", "New Balance 2000", "New Balance 204L"],
+        "Designer / Lujo": ["LV Shoes", "Dior", "Hermès", "Margiela", "Rick Owens", "Balenciaga", "Bottega Veneta", "Alexander McQueen", "Prada", "Miu Miu", "Lanvin", "Golden Goose", "Off-White", "Maison Mihara Yasuhiro"],
+        "Otras Marcas": ["ASICS", "Puma", "UGG", "Bape STA", "Birkenstock", "ON Cloud", "Timberland", "xVESSEL", "Alo", "Children's Shoes", "Slippers"]
       };
-
       const BRANDS = ["Todos", ...Object.keys(CATALOG_TREE)];
 
       const DEFAULT_PRODUCTS = [
-        {
-          id: "p-aj4-blackcat",
-          brand: "Jordan",
-          model: "Air Jordan 4",
-          name: "Air Jordan 4 Black Cat (Lote Top)",
-          price: 2550,
-          sizes: ["25", "25.5", "26", "26.5", "27", "27.5", "28", "29"],
-          desc: "Nobuck de grano fino, forma exacta en talón y costuras limpias en malla lateral. Incluye caja original.",
-          images: [
-            "https://placehold.co/800x800/141416/FFFFFF?text=AJ4+BLACK+CAT",
-            "https://placehold.co/800x800/1d1d21/FFFFFF?text=AJ4+LATERAL",
-            "https://placehold.co/800x800/242429/FFFFFF?text=AJ4+TALON"
-          ],
-          video: ""
-        },
-        {
-          id: "p-aj1-travis",
-          brand: "Jordan",
-          model: "Air Jordan 1",
-          name: "Air Jordan 1 Low Reverse Mocha",
-          price: 2400,
-          sizes: ["25", "26", "26.5", "27", "27.5", "28", "28.5"],
-          desc: "Gamuza con movimiento real, swoosh invertido bien colocado y juego completo de agujetas extra.",
-          images: [
-            "https://placehold.co/800x800/141416/FFFFFF?text=AJ1+TRAVIS+MOCHA",
-            "https://placehold.co/800x800/1d1d21/FFFFFF?text=AJ1+DETALLE"
-          ],
-          video: ""
-        },
-        {
-          id: "p-nike-dunk",
-          brand: "Nike",
-          model: "Dunk",
-          name: "Nike Dunk Low Panda (M Batch)",
-          price: 1650,
-          sizes: ["23", "24", "25", "26", "27", "28", "29"],
-          desc: "Piel de buen grosor, lengüeta acolchada y puntadas uniformes. Excelente par de uso diario.",
-          images: ["https://placehold.co/800x800/141416/FFFFFF?text=DUNK+LOW+PANDA"],
-          video: ""
-        },
-        {
-          id: "p-ad-samba",
-          brand: "Adidas",
-          model: "AD Sambas",
-          name: "Adidas Samba OG Black/White",
-          price: 1550,
-          sizes: ["23", "24", "25", "26", "27", "28"],
-          desc: "Gamuza frontal bien definida, suela gum de buen tono y acabados limpios en talón.",
-          images: ["https://placehold.co/800x800/141416/FFFFFF?text=AD+SAMBA+OG"],
-          video: ""
-        },
-        {
-          id: "p-yz-350",
-          brand: "Yeezy",
-          model: "Yeezy Boost 350",
-          name: "Yeezy Boost 350 V2 Onyx",
-          price: 1900,
-          sizes: ["25", "26", "26.5", "27", "28", "29"],
-          desc: "Tejido Primeknit elástico y amortiguación Boost suave.",
-          images: ["https://placehold.co/800x800/141416/FFFFFF?text=YEEZY+350+ONYX"],
-          video: ""
-        },
-        {
-          id: "p-nb-9060",
-          brand: "New Balance",
-          model: "New Balance 9060",
-          name: "New Balance 9060 Rain Cloud",
-          price: 1950,
-          sizes: ["24", "25", "26", "27", "28"],
-          desc: "Suela cómoda con excelente densidad, malla transpirable y acabados en gamuza gris.",
-          images: ["https://placehold.co/800x800/141416/FFFFFF?text=NB+9060+RAIN+CLOUD"],
-          video: ""
-        },
-        {
-          id: "p-lv-trainer",
-          brand: "Designer / Lujo",
-          model: "LV Shoes",
-          name: "LV Trainer White/Black",
-          price: 3400,
-          sizes: ["25", "26", "27", "28", "29"],
-          desc: "Piel de becerro suave, detalles grabados nítidos, incluye caja y cubrepolvo.",
-          images: ["https://placehold.co/800x800/141416/FFFFFF?text=LV+TRAINER"],
-          video: ""
-        },
-        {
-          id: "p-on-cloud",
-          brand: "Otras Marcas",
-          model: "ON Cloud",
-          name: "ON Cloud GX Batch",
-          price: 2150,
-          sizes: ["25", "26", "26.5", "27", "28", "29"],
-          desc: "Geometría de suela idéntica al par de tienda, upper ligero y logos alineados.",
-          images: ["https://placehold.co/800x800/141416/FFFFFF?text=ON+CLOUD+GX+BATCH"],
-          video: ""
-        }
+        { id: "p-aj4-blackcat", brand: "Jordan", model: "Air Jordan 4", name: "Air Jordan 4 Black Cat (Lote Top)", price: 2550, sizes: ["25", "25.5", "26", "26.5", "27", "27.5", "28", "29"], desc: "Nobuck de grano fino, forma exacta en talón y costuras limpias en malla lateral. Incluye caja original.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=AJ4+BLACK+CAT", "https://placehold.co/800x800/1d1d21/FFFFFF?text=AJ4+LATERAL", "https://placehold.co/800x800/242429/FFFFFF?text=AJ4+TALON"], video: "" },
+        { id: "p-aj1-travis", brand: "Jordan", model: "Air Jordan 1", name: "Air Jordan 1 Low Reverse Mocha", price: 2400, sizes: ["25", "26", "26.5", "27", "27.5", "28", "28.5"], desc: "Gamuza con movimiento real, swoosh invertido bien colocado y juego completo de agujetas extra.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=AJ1+TRAVIS+MOCHA", "https://placehold.co/800x800/1d1d21/FFFFFF?text=AJ1+DETALLE"], video: "" },
+        { id: "p-nike-dunk", brand: "Nike", model: "Dunk", name: "Nike Dunk Low Panda (M Batch)", price: 1650, sizes: ["23", "24", "25", "26", "27", "28", "29"], desc: "Piel de buen grosor, lengüeta acolchada y puntadas uniformes. Excelente par de uso diario.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=DUNK+LOW+PANDA"], video: "" },
+        { id: "p-ad-samba", brand: "Adidas", model: "AD Sambas", name: "Adidas Samba OG Black/White", price: 1550, sizes: ["23", "24", "25", "26", "27", "28"], desc: "Gamuza frontal bien definida, suela gum de buen tono y acabados limpios en talón.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=AD+SAMBA+OG"], video: "" },
+        { id: "p-yz-350", brand: "Yeezy", model: "Yeezy Boost 350", name: "Yeezy Boost 350 V2 Onyx", price: 1900, sizes: ["25", "26", "26.5", "27", "28", "29"], desc: "Tejido Primeknit elástico y amortiguación Boost suave.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=YEEZY+350+ONYX"], video: "" },
+        { id: "p-nb-9060", brand: "New Balance", model: "New Balance 9060", name: "New Balance 9060 Rain Cloud", price: 1950, sizes: ["24", "25", "26", "27", "28"], desc: "Suela cómoda con excelente densidad, malla transpirable y acabados en gamuza gris.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=NB+9060+RAIN+CLOUD"], video: "" },
+        { id: "p-lv-trainer", brand: "Designer / Lujo", model: "LV Shoes", name: "LV Trainer White/Black", price: 3400, sizes: ["25", "26", "27", "28", "29"], desc: "Piel de becerro suave, detalles grabados nítidos, incluye caja y cubrepolvo.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=LV+TRAINER"], video: "" },
+        { id: "p-on-cloud", brand: "Otras Marcas", model: "ON Cloud", name: "ON Cloud GX Batch", price: 2150, sizes: ["25", "26", "26.5", "27", "28", "29"], desc: "Geometría de suela idéntica al par de tienda, upper ligero y logos alineados.", images: ["https://placehold.co/800x800/141416/FFFFFF?text=ON+CLOUD+GX+BATCH"], video: "" }
       ];
 
       const DEFAULT_COMPARISONS = [
-        {
-          id: "c-on-gx",
-          title: "ON Cloud — GX Batch vs Retail",
-          batch: "GX BATCH vs RETAIL",
-          notes: "Comparativa lado a lado: altura y forma de la suela, tono del tejido y ubicación del logo prácticamente iguales.",
-          images: [
-            "https://placehold.co/1200x800/141416/FFFFFF?text=ON+CLOUD+GX+vs+RETAIL+(1)",
-            "https://placehold.co/1200x800/1d1d21/FFFFFF?text=ON+CLOUD+SUELA+vs+RETAIL+(2)"
-          ]
-        },
-        {
-          id: "c-aj4-gx",
-          title: "Air Jordan 4 Black Cat — Lote Top vs Retail",
-          batch: "LOTE TOP vs RETAIL",
-          notes: "Nobuck de buena densidad, corte en lengüeta y talón fiel al molde de fábrica.",
-          images: [
-            "https://placehold.co/1200x800/141416/FFFFFF?text=AJ4+BLACK+CAT+vs+RETAIL+(1)"
-          ]
-        }
+        { id: "c-on-gx", title: "ON Cloud — GX Batch vs Retail", batch: "GX BATCH vs RETAIL", notes: "Comparativa lado a lado: altura y forma de la suela, tono del tejido y ubicación del logo prácticamente iguales.", images: ["https://placehold.co/1200x800/141416/FFFFFF?text=ON+CLOUD+GX+vs+RETAIL+(1)", "https://placehold.co/1200x800/1d1d21/FFFFFF?text=ON+CLOUD+SUELA+vs+RETAIL+(2)"] },
+        { id: "c-aj4-gx", title: "Air Jordan 4 Black Cat — Lote Top vs Retail", batch: "LOTE TOP vs RETAIL", notes: "Nobuck de buena densidad, corte en lengüeta y talón fiel al molde de fábrica.", images: ["https://placehold.co/1200x800/141416/FFFFFF?text=AJ4+BLACK+CAT+vs+RETAIL+(1)"] }
       ];
 
-      // ---------- SAFE STORAGE ----------
       function loadStorage(key, fallback) {
         try {
           const raw = localStorage.getItem(key);
           if (!raw) return fallback;
           const parsed = JSON.parse(raw);
           return Array.isArray(parsed) ? parsed : fallback;
-        } catch (err) {
-          return fallback;
-        }
+        } catch (err) { return fallback; }
       }
 
       function saveStorage(key, value) {
         try {
           localStorage.setItem(key, JSON.stringify(value));
-        } catch (err) {
-          showToast("Memoria llena: reduce fotos");
-        }
+          if (key === STORAGE_PRODUCTS_KEY && typeof window.vvSyncProducts === "function") {
+            window.vvSyncProducts(value);
+          }
+          if (key === STORAGE_COMPARISONS_KEY && typeof window.vvSyncComparisons === "function") {
+            window.vvSyncComparisons(value);
+          }
+        } catch (err) { showToast("Memoria llena: reduce fotos"); }
       }
 
-      // ---------- APP STATE ----------
       let products = loadStorage(STORAGE_PRODUCTS_KEY, DEFAULT_PRODUCTS);
       let comparisons = loadStorage(STORAGE_COMPARISONS_KEY, DEFAULT_COMPARISONS);
       let cart = loadStorage(STORAGE_CART_KEY, []);
 
-      let selectedBrand = "Todos";
-      let selectedModel = "Todos";
-      let searchQuery = "";
-      let cardSelectedSize = {};
+      let selectedBrand = "Todos", selectedModel = "Todos", searchQuery = "", cardSelectedSize = {};
+      let activeProduct = null, activeProductMedia = [], activeProductMediaIdx = 0, activeProductSize = "";
+      let activeComparison = null, activeCompareIdx = 0, lbZoomed = false;
+      let pendingProdImages = [], pendingProdVideo = "", pendingCompImages = [];
 
-      let activeProduct = null;
-      let activeProductMedia = [];
-      let activeProductMediaIdx = 0;
-      let activeProductSize = "";
-
-      let activeComparison = null;
-      let activeCompareIdx = 0;
-      let lbZoomed = false;
-
-      let pendingProdImages = [];
-      let pendingProdVideo = "";
-      let pendingCompImages = [];
-
-      // ---------- HELPERS ----------
-      function escapeHtml(str) {
-        return String(str || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
-
-      function formatMXN(value) {
-        return "$" + Number(value || 0).toLocaleString("es-MX") + " MXN";
-      }
-
+      function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+      function formatMXN(value) { return "$" + Number(value || 0).toLocaleString("es-MX") + " MXN"; }
       let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById("toast");
-        el.textContent = msg;
-        el.classList.remove("hidden");
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add("hidden"), 2500);
-      }
-
-      function buildWhatsAppUrl(message) {
-        return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(message);
-      }
-
+      function showToast(msg) { const el = document.getElementById("toast"); el.textContent = msg; el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2500); }
+      function buildWhatsAppUrl(message) { return "https://wa.me/" + WA_PHONE + "?text=" + encodeURIComponent(message); }
       function buildOrderText() {
         if (!cart.length) return "";
         let subtotal = 0;
-        const lines = cart.map((item) => {
-          const line = item.price * item.qty;
-          subtotal += line;
-          return `• ${item.qty}x ${item.name} (Talla ${item.size}) - ${formatMXN(line)}`;
-        });
-        const destInput = document.getElementById("cartDestinationInput");
-        const dest = destInput ? destInput.value.trim() : "";
-        const destLine = dest ? `\nDestino: ${dest}` : "";
-        return `Hola VΛULT (@vlackvault), quiero realizar este pedido:\n\n${lines.join("\n")}\n\nSubtotal (sin envío): ${formatMXN(subtotal)}${destLine}\n\nQuedo pendiente de la cotización de envío según peso y dimensiones del paquete.`;
+        const lines = cart.map((item) => { const line = item.price * item.qty; subtotal += line; return `• ${item.qty}x ${item.name} (Talla ${item.size}) - ${formatMXN(line)}`; });
+        const dest = (document.getElementById("cartDestinationInput")?.value || "").trim();
+        return `Hola VΛULT (@vlackvault), quiero realizar este pedido:\n\n${lines.join("\n")}\n\nSubtotal (sin envío): ${formatMXN(subtotal)}${dest ? `\nDestino: ${dest}` : ""}\n\nQuedo pendiente de la cotización de envío según peso y dimensiones del paquete.`;
       }
-
       function updateWhatsAppOrderButton() {
         const waBtn = document.getElementById("whatsapp-order-btn");
         if (!waBtn) return;
-        if (!cart.length) {
-          waBtn.setAttribute("href", "#");
-          waBtn.setAttribute("aria-disabled", "true");
-          waBtn.classList.add("opacity-50", "pointer-events-none");
-        } else {
-          waBtn.setAttribute("href", buildWhatsAppUrl(buildOrderText()));
-          waBtn.removeAttribute("aria-disabled");
-          waBtn.classList.remove("opacity-50", "pointer-events-none");
-        }
+        if (!cart.length) { waBtn.setAttribute("href", "#"); waBtn.classList.add("opacity-50", "pointer-events-none"); }
+        else { waBtn.setAttribute("href", buildWhatsAppUrl(buildOrderText())); waBtn.classList.remove("opacity-50", "pointer-events-none"); }
       }
-
       function copyTextToClipboard(text) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => {
-            showToast("¡Pedido copiado! Pégalo en WhatsApp");
-          }).catch(() => fallbackCopyText(text));
-        } else {
-          fallbackCopyText(text);
-        }
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).then(() => showToast("¡Pedido copiado!")).catch(() => {});
       }
-
-      function fallbackCopyText(text) {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-          showToast("¡Pedido copiado! Pégalo en WhatsApp");
-        } catch (err) {
-          showToast("No se pudo copiar el pedido");
-        }
-      }
-
       function compressImageFile(file) {
-        return new Promise((resolve, reject) => {
+        return new Promise((resolve) => {
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error("Read error"));
           reader.onload = (e) => {
             const img = new Image();
-            img.onerror = () => resolve(e.target.result);
             img.onload = () => {
-              try {
-                const maxSide = 900;
-                let w = img.width;
-                let h = img.height;
-                if (w > maxSide || h > maxSide) {
-                  if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
-                  else { w = Math.round((w * maxSide) / h); h = maxSide; }
-                }
-                const canvas = document.createElement("canvas");
-                canvas.width = w;
-                canvas.height = h;
-                canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-                resolve(canvas.toDataURL("image/jpeg", 0.72));
-              } catch (err) {
-                resolve(e.target.result);
-              }
+              const maxSide = 700;
+              let w = img.width, h = img.height;
+              if (w > maxSide || h > maxSide) { if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; } else { w = Math.round((w * maxSide) / h); h = maxSide; } }
+              const canvas = document.createElement("canvas");
+              canvas.width = w; canvas.height = h;
+              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+              resolve(canvas.toDataURL("image/jpeg", 0.65));
             };
             img.src = e.target.result;
           };
@@ -1173,917 +626,299 @@
       }
 
       document.getElementById("footerYear").textContent = String(new Date().getFullYear());
-
-      // Set static WhatsApp greeting links
       const waGreetingUrl = buildWhatsAppUrl("Hola VΛULT (@vlackvault), vi su página web y me gustaría información.");
       document.getElementById("heroWaBtn").setAttribute("href", waGreetingUrl);
       document.getElementById("contactWaBtn").setAttribute("href", waGreetingUrl);
       document.getElementById("footerWaBtn").setAttribute("href", waGreetingUrl);
 
-      // ---------- 2-LEVEL CATALOG ----------
       function renderBrandFilters() {
         const row = document.getElementById("brandFilterRow");
-        row.innerHTML = BRANDS.map((brand) => {
-          const active = brand === selectedBrand;
-          return `<button type="button" data-brand="${escapeHtml(brand)}" class="brand-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${
-            active ? "glass-pill-active" : "glass-pill text-neutral-200"
-          }">${escapeHtml(brand)}</button>`;
-        }).join("");
-
-        row.querySelectorAll(".brand-pill").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            selectedBrand = btn.dataset.brand;
-            selectedModel = "Todos";
-            renderBrandFilters();
-            renderModelFilters();
-            renderProducts();
-          });
-        });
+        row.innerHTML = BRANDS.map((brand) => `<button type="button" data-brand="${escapeHtml(brand)}" class="brand-pill shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider ${brand === selectedBrand ? "glass-pill-active" : "glass-pill text-neutral-200"}">${escapeHtml(brand)}</button>`).join("");
+        row.querySelectorAll(".brand-pill").forEach((btn) => btn.addEventListener("click", () => { selectedBrand = btn.dataset.brand; selectedModel = "Todos"; renderBrandFilters(); renderModelFilters(); renderProducts(); }));
       }
-
       function renderModelFilters() {
-        const wrapper = document.getElementById("modelFilterWrapper");
-        const row = document.getElementById("modelFilterRow");
-        if (selectedBrand === "Todos" || !CATALOG_TREE[selectedBrand]) {
-          wrapper.classList.add("hidden");
-          row.innerHTML = "";
-          return;
-        }
+        const wrapper = document.getElementById("modelFilterWrapper"), row = document.getElementById("modelFilterRow");
+        if (selectedBrand === "Todos" || !CATALOG_TREE[selectedBrand]) { wrapper.classList.add("hidden"); row.innerHTML = ""; return; }
         wrapper.classList.remove("hidden");
         const models = ["Todos", ...CATALOG_TREE[selectedBrand]];
-        row.innerHTML = models.map((model) => {
-          const active = model === selectedModel;
-          return `<button type="button" data-model="${escapeHtml(model)}" class="model-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold ${
-            active ? "glass-pill-active" : "glass-pill text-neutral-300"
-          }">${escapeHtml(model)}</button>`;
-        }).join("");
-
-        row.querySelectorAll(".model-pill").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            selectedModel = btn.dataset.model;
-            renderModelFilters();
-            renderProducts();
-          });
-        });
+        row.innerHTML = models.map((model) => `<button type="button" data-model="${escapeHtml(model)}" class="model-pill shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold ${model === selectedModel ? "glass-pill-active" : "glass-pill text-neutral-300"}">${escapeHtml(model)}</button>`).join("");
+        row.querySelectorAll(".model-pill").forEach((btn) => btn.addEventListener("click", () => { selectedModel = btn.dataset.model; renderModelFilters(); renderProducts(); }));
       }
-
       function renderProducts() {
-        const grid = document.getElementById("productsGrid");
-        const countText = document.getElementById("catalogCountText");
-        const resetBtn = document.getElementById("resetFiltersBtn");
-
+        const grid = document.getElementById("productsGrid"), countText = document.getElementById("catalogCountText"), resetBtn = document.getElementById("resetFiltersBtn");
         const q = searchQuery.trim().toLowerCase();
-        const filtered = products.filter((p) => {
-          const matchBrand = selectedBrand === "Todos" || p.brand === selectedBrand;
-          const matchModel = selectedModel === "Todos" || p.model === selectedModel;
-          const matchQuery = !q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.model.toLowerCase().includes(q);
-          return matchBrand && matchModel && matchQuery;
-        });
-
+        const filtered = products.filter((p) => (selectedBrand === "Todos" || p.brand === selectedBrand) && (selectedModel === "Todos" || p.model === selectedModel) && (!q || p.name.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.model.toLowerCase().includes(q)));
         resetBtn.classList.toggle("hidden", selectedBrand === "Todos" && selectedModel === "Todos" && !q);
         countText.textContent = `${filtered.length} ${filtered.length === 1 ? "producto" : "productos"}`;
-
-        if (!filtered.length) {
-          grid.innerHTML = `<div class="col-span-full py-16 text-center rounded-3xl glass-surface px-4">
-            <p class="text-sm font-semibold text-white">No hay productos publicados en este filtro todavía.</p>
-            <p class="text-xs text-neutral-400 mt-1">Pide tu modelo por WhatsApp o agrégalo desde el panel Admin.</p>
-          </div>`;
-          return;
-        }
-
+        if (!filtered.length) { grid.innerHTML = `<div class="col-span-full py-16 text-center rounded-3xl glass-surface px-4"><p class="text-sm font-semibold text-white">No hay productos publicados en este filtro todavía.</p></div>`; return; }
         grid.innerHTML = filtered.map((p) => {
-          const imgs = Array.isArray(p.images) && p.images.length
-            ? p.images
-            : ["https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT"];
-          const sizes = Array.isArray(p.sizes) && p.sizes.length ? p.sizes : ["Única"];
+          const imgs = p.images?.length ? p.images : ["https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT"];
+          const sizes = p.sizes?.length ? p.sizes : ["Única"];
           const currentSize = cardSelectedSize[p.id] && sizes.includes(cardSelectedSize[p.id]) ? cardSelectedSize[p.id] : sizes[0];
           cardSelectedSize[p.id] = currentSize;
-          const mediaBadge = imgs.length + " " + (imgs.length === 1 ? "foto" : "fotos") + (p.video ? " · video" : "");
-
-          return `
-            <article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col">
-              <div data-pid="${escapeHtml(p.id)}" class="open-prod-trigger relative aspect-square bg-black/50 overflow-hidden cursor-pointer group">
-                <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(p.name)}" onerror="this.src='https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full glass-pill text-[10px] font-bold uppercase tracking-wider text-white">${escapeHtml(p.brand)}</span>
-                <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-full glass-pill text-[10px] font-medium text-neutral-100">${escapeHtml(mediaBadge)}</span>
-              </div>
-              <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-                <div data-pid="${escapeHtml(p.id)}" class="open-prod-trigger cursor-pointer">
-                  <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-400">${escapeHtml(p.model)}</p>
-                  <h3 class="text-sm font-bold text-white leading-snug mt-0.5 line-clamp-2">${escapeHtml(p.name)}</h3>
-                  <p class="text-lg font-extrabold text-white mt-1.5">${formatMXN(p.price)}</p>
-                  <p class="text-[10px] text-neutral-400 mt-0.5">+ envío (se cotiza según destino y peso)</p>
-                </div>
-
-                <div class="flex flex-wrap gap-1.5">
-                  ${sizes.slice(0, 6).map((sz) => {
-                    const isActive = sz === currentSize;
-                    return `<button type="button" data-pid="${escapeHtml(p.id)}" data-sz="${escapeHtml(sz)}" class="card-sz-btn px-2.5 py-1 rounded-full text-[10px] font-bold ${
-                      isActive ? "glass-pill-active" : "glass-pill text-neutral-300"
-                    }">${escapeHtml(sz)}</button>`;
-                  }).join("")}
-                </div>
-
-                <button type="button" data-pid="${escapeHtml(p.id)}" class="card-add-btn w-full py-2.5 rounded-full glass-btn-primary text-[11px] font-bold uppercase tracking-[0.16em]">
-                  Agregar al carrito
-                </button>
-              </div>
-            </article>
-          `;
+          return `<article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col">
+            <div data-pid="${escapeHtml(p.id)}" class="open-prod-trigger relative aspect-square bg-black/50 overflow-hidden cursor-pointer group"><img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(p.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" /><span class="absolute top-3 left-3 px-2.5 py-1 rounded-full glass-pill text-[10px] font-bold uppercase tracking-wider text-white">${escapeHtml(p.brand)}</span></div>
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div data-pid="${escapeHtml(p.id)}" class="open-prod-trigger cursor-pointer"><p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-neutral-400">${escapeHtml(p.model)}</p><h3 class="text-sm font-bold text-white leading-snug mt-0.5 line-clamp-2">${escapeHtml(p.name)}</h3><p class="text-lg font-extrabold text-white mt-1.5">${formatMXN(p.price)}</p></div>
+              <div class="flex flex-wrap gap-1.5">${sizes.slice(0, 6).map((sz) => `<button type="button" data-pid="${escapeHtml(p.id)}" data-sz="${escapeHtml(sz)}" class="card-sz-btn px-2.5 py-1 rounded-full text-[10px] font-bold ${sz === currentSize ? "glass-pill-active" : "glass-pill text-neutral-300"}">${escapeHtml(sz)}</button>`).join("")}</div>
+              <button type="button" data-pid="${escapeHtml(p.id)}" class="card-add-btn w-full py-2.5 rounded-full glass-btn-primary text-[11px] font-bold uppercase tracking-[0.16em]">Agregar al carrito</button>
+            </div>
+          </article>`;
         }).join("");
-
-        grid.querySelectorAll(".open-prod-trigger").forEach((el) => {
-          el.addEventListener("click", () => {
-            const p = products.find((item) => item.id === el.dataset.pid);
-            if (p) openProductModal(p);
-          });
-        });
-
-        grid.querySelectorAll(".card-sz-btn").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            cardSelectedSize[btn.dataset.pid] = btn.dataset.sz;
-            renderProducts();
-          });
-        });
-
-        grid.querySelectorAll(".card-add-btn").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const p = products.find((item) => item.id === btn.dataset.pid);
-            if (p) addToCart(p, cardSelectedSize[p.id] || (p.sizes && p.sizes[0]) || "Única");
-          });
-        });
+        grid.querySelectorAll(".open-prod-trigger").forEach((el) => el.addEventListener("click", () => { const p = products.find((i) => i.id === el.dataset.pid); if (p) openProductModal(p); }));
+        grid.querySelectorAll(".card-sz-btn").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); cardSelectedSize[btn.dataset.pid] = btn.dataset.sz; renderProducts(); }));
+        grid.querySelectorAll(".card-add-btn").forEach((btn) => btn.addEventListener("click", (e) => { e.stopPropagation(); const p = products.find((i) => i.id === btn.dataset.pid); if (p) addToCart(p, cardSelectedSize[p.id] || p.sizes?.[0] || "Única"); }));
       }
 
-      // ---------- PRODUCT DETAIL MODAL ----------
       function openProductModal(product) {
         activeProduct = product;
-        const imgs = Array.isArray(product.images) && product.images.length
-          ? product.images
-          : ["https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT"];
+        const imgs = product.images?.length ? product.images : ["https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT"];
         activeProductMedia = imgs.map((src) => ({ type: "image", src }));
         if (product.video) activeProductMedia.push({ type: "video", src: product.video });
         activeProductMediaIdx = 0;
-
-        const sizes = Array.isArray(product.sizes) && product.sizes.length ? product.sizes : ["Única"];
+        const sizes = product.sizes?.length ? product.sizes : ["Única"];
         activeProductSize = cardSelectedSize[product.id] || sizes[0];
-
         document.getElementById("pdBrand").textContent = product.brand;
         document.getElementById("pdModel").textContent = product.model;
         document.getElementById("pdName").textContent = product.name;
         document.getElementById("pdPrice").textContent = formatMXN(product.price);
-        document.getElementById("pdDesc").textContent = product.desc || "Lote seleccionado por sus materiales, costuras y acabados reales.";
-
-        renderProductSizes(sizes);
-        renderProductMedia();
-
-        const modal = document.getElementById("productDetailModal");
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
+        document.getElementById("pdDesc").textContent = product.desc || "";
+        renderProductSizes(sizes); renderProductMedia();
+        const m = document.getElementById("productDetailModal"); m.classList.remove("hidden"); m.classList.add("flex");
       }
-
-      function closeProductModal() {
-        document.getElementById("pdMainVideo").pause();
-        const modal = document.getElementById("productDetailModal");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
-
+      function closeProductModal() { document.getElementById("pdMainVideo").pause(); const m = document.getElementById("productDetailModal"); m.classList.add("hidden"); m.classList.remove("flex"); }
       function renderProductSizes(sizes) {
         const wrap = document.getElementById("pdSizes");
-        wrap.innerHTML = sizes.map((sz) => {
-          const active = sz === activeProductSize;
-          return `<button type="button" data-size="${escapeHtml(sz)}" class="pd-size-btn px-3.5 py-2 rounded-full text-xs font-bold ${
-            active ? "glass-pill-active" : "glass-pill text-neutral-200"
-          }">${escapeHtml(sz)}</button>`;
-        }).join("");
-
-        wrap.querySelectorAll(".pd-size-btn").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            activeProductSize = btn.dataset.size;
-            renderProductSizes(sizes);
-          });
-        });
+        wrap.innerHTML = sizes.map((sz) => `<button type="button" data-size="${escapeHtml(sz)}" class="pd-size-btn px-3.5 py-2 rounded-full text-xs font-bold ${sz === activeProductSize ? "glass-pill-active" : "glass-pill text-neutral-200"}">${escapeHtml(sz)}</button>`).join("");
+        wrap.querySelectorAll(".pd-size-btn").forEach((btn) => btn.addEventListener("click", () => { activeProductSize = btn.dataset.size; renderProductSizes(sizes); }));
       }
-
       function renderProductMedia() {
-        const item = activeProductMedia[activeProductMediaIdx];
-        const imgEl = document.getElementById("pdMainImg");
-        const vidEl = document.getElementById("pdMainVideo");
-        const prevBtn = document.getElementById("pdPrevBtn");
-        const nextBtn = document.getElementById("pdNextBtn");
-        const counterEl = document.getElementById("pdCounter");
-        const thumbsEl = document.getElementById("pdThumbnails");
-
-        if (item.type === "video") {
-          imgEl.classList.add("hidden");
-          vidEl.classList.remove("hidden");
-          vidEl.src = item.src;
-        } else {
-          vidEl.pause();
-          vidEl.classList.add("hidden");
-          imgEl.classList.remove("hidden");
-          imgEl.src = item.src;
-        }
-
+        const item = activeProductMedia[activeProductMediaIdx], imgEl = document.getElementById("pdMainImg"), vidEl = document.getElementById("pdMainVideo");
+        if (item.type === "video") { imgEl.classList.add("hidden"); vidEl.classList.remove("hidden"); vidEl.src = item.src; }
+        else { vidEl.pause(); vidEl.classList.add("hidden"); imgEl.classList.remove("hidden"); imgEl.src = item.src; }
         const multi = activeProductMedia.length > 1;
-        prevBtn.classList.toggle("hidden", !multi);
-        prevBtn.classList.toggle("flex", multi);
-        nextBtn.classList.toggle("hidden", !multi);
-        nextBtn.classList.toggle("flex", multi);
-        counterEl.classList.toggle("hidden", !multi);
-        counterEl.textContent = `${activeProductMediaIdx + 1} / ${activeProductMedia.length}`;
-
-        thumbsEl.innerHTML = multi
-          ? activeProductMedia.map((m, i) => `
-              <button type="button" data-midx="${i}" class="pd-thumb shrink-0 w-14 h-14 rounded-xl overflow-hidden border transition ${
-                i === activeProductMediaIdx ? "border-white opacity-100" : "border-white/15 opacity-55 hover:opacity-100"
-              }">
-                ${m.type === "video"
-                  ? `<div class="w-full h-full bg-white/10 flex items-center justify-center text-[10px] font-bold text-white">VIDEO</div>`
-                  : `<img src="${escapeHtml(m.src)}" class="w-full h-full object-cover" />`}
-              </button>
-            `).join("")
-          : "";
-
-        thumbsEl.querySelectorAll(".pd-thumb").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeProductMediaIdx = Number(b.dataset.midx);
-            renderProductMedia();
-          });
-        });
+        document.getElementById("pdPrevBtn").classList.toggle("hidden", !multi); document.getElementById("pdNextBtn").classList.toggle("hidden", !multi);
+        document.getElementById("pdCounter").classList.toggle("hidden", !multi); document.getElementById("pdCounter").textContent = `${activeProductMediaIdx + 1} / ${activeProductMedia.length}`;
+        const thumbs = document.getElementById("pdThumbnails");
+        thumbs.innerHTML = multi ? activeProductMedia.map((m, i) => `<button type="button" data-midx="${i}" class="pd-thumb shrink-0 w-14 h-14 rounded-xl overflow-hidden border ${i === activeProductMediaIdx ? "border-white" : "border-white/15 opacity-55"}">${m.type === "video" ? `<div class="w-full h-full bg-white/10 flex items-center justify-center text-[10px] font-bold">VIDEO</div>` : `<img src="${escapeHtml(m.src)}" class="w-full h-full object-cover" />`}</button>`).join("") : "";
+        thumbs.querySelectorAll(".pd-thumb").forEach((b) => b.addEventListener("click", () => { activeProductMediaIdx = Number(b.dataset.midx); renderProductMedia(); }));
       }
 
-      // ---------- REPS VS RETAIL GALLERY & LIGHTBOX ----------
       function renderComparisons() {
         const grid = document.getElementById("comparisonGalleryGrid");
-        if (!comparisons.length) {
-          grid.innerHTML = `<div class="col-span-full py-12 text-center rounded-3xl glass-surface text-neutral-400 text-sm">Aún no hay comparativas guardadas.</div>`;
-          return;
-        }
-
         grid.innerHTML = comparisons.map((c, idx) => {
-          const imgs = Array.isArray(c.images) && c.images.length
-            ? c.images
-            : ["https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL"];
-          return `
-            <article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col">
-              <div data-cidx="${idx}" class="open-lb relative aspect-[3/2] bg-black/60 overflow-hidden cursor-zoom-in group">
-                <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(c.title)}" onerror="this.src='https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL'" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-                ${c.batch ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill-active text-[10px] font-bold uppercase tracking-[0.18em]">${escapeHtml(c.batch)}</span>` : ""}
-                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full glass-pill text-[10px] font-semibold uppercase tracking-wider text-white">${imgs.length} ${imgs.length === 1 ? "foto" : "fotos"}</span>
-              </div>
-              <div class="p-5 sm:p-6 space-y-1.5">
-                <h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(c.title)}</h3>
-                <p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHtml(c.notes || "")}</p>
-              </div>
-            </article>
-          `;
+          const imgs = c.images?.length ? c.images : ["https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL"];
+          return `<article class="glass-card rounded-[1.75rem] overflow-hidden flex flex-col">
+            <div data-cidx="${idx}" class="open-lb relative aspect-[3/2] bg-black/60 overflow-hidden cursor-zoom-in group"><img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(c.title)}" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />${c.batch ? `<span class="absolute top-3 left-3 px-3 py-1 rounded-full glass-pill-active text-[10px] font-bold uppercase tracking-[0.18em]">${escapeHtml(c.batch)}</span>` : ""}</div>
+            <div class="p-5 sm:p-6 space-y-1.5"><h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(c.title)}</h3><p class="text-xs sm:text-sm text-neutral-300 leading-relaxed">${escapeHtml(c.notes || "")}</p></div>
+          </article>`;
         }).join("");
-
-        grid.querySelectorAll(".open-lb").forEach((el) => {
-          el.addEventListener("click", () => openLightbox(Number(el.dataset.cidx)));
-        });
+        grid.querySelectorAll(".open-lb").forEach((el) => el.addEventListener("click", () => openLightbox(Number(el.dataset.cidx))));
       }
-
       function openLightbox(idx) {
-        const c = comparisons[idx];
-        if (!c) return;
-        activeComparison = c;
-        activeCompareIdx = 0;
-
-        document.getElementById("lbTitle").textContent = c.title;
-        document.getElementById("lbNotes").textContent = c.notes || "";
-        const batchEl = document.getElementById("lbBatch");
-        if (c.batch) {
-          batchEl.textContent = c.batch;
-          batchEl.classList.remove("hidden");
-        } else {
-          batchEl.classList.add("hidden");
-        }
-
-        renderLightbox();
-        const modal = document.getElementById("compareLightboxModal");
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
+        const c = comparisons[idx]; if (!c) return; activeComparison = c; activeCompareIdx = 0;
+        document.getElementById("lbTitle").textContent = c.title; document.getElementById("lbNotes").textContent = c.notes || "";
+        const batchEl = document.getElementById("lbBatch"); if (c.batch) { batchEl.textContent = c.batch; batchEl.classList.remove("hidden"); } else batchEl.classList.add("hidden");
+        renderLightbox(); const m = document.getElementById("compareLightboxModal"); m.classList.remove("hidden"); m.classList.add("flex");
       }
-
-      function closeLightbox() {
-        const modal = document.getElementById("compareLightboxModal");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      }
-
+      function closeLightbox() { const m = document.getElementById("compareLightboxModal"); m.classList.add("hidden"); m.classList.remove("flex"); }
       function renderLightbox() {
-        if (!activeComparison) return;
-        const imgs = Array.isArray(activeComparison.images) && activeComparison.images.length
-          ? activeComparison.images
-          : ["https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL"];
-
-        lbZoomed = false;
-        const imgEl = document.getElementById("lbImg");
-        imgEl.src = imgs[activeCompareIdx];
-        imgEl.className = "max-w-full max-h-[65vh] object-contain transition-transform duration-200 cursor-zoom-in select-none";
-        document.getElementById("lbZoomBtn").textContent = "Zoom +";
-
+        const imgs = activeComparison.images?.length ? activeComparison.images : ["https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL"];
+        lbZoomed = false; const imgEl = document.getElementById("lbImg"); imgEl.src = imgs[activeCompareIdx]; imgEl.className = "max-w-full max-h-[65vh] object-contain cursor-zoom-in"; document.getElementById("lbZoomBtn").textContent = "Zoom +";
         const multi = imgs.length > 1;
-        const prevBtn = document.getElementById("lbPrevBtn");
-        const nextBtn = document.getElementById("lbNextBtn");
-        const counterEl = document.getElementById("lbCounter");
-        const thumbsEl = document.getElementById("lbThumbnails");
-
-        prevBtn.classList.toggle("hidden", !multi);
-        prevBtn.classList.toggle("flex", multi);
-        nextBtn.classList.toggle("hidden", !multi);
-        nextBtn.classList.toggle("flex", multi);
-        counterEl.classList.toggle("hidden", !multi);
-        counterEl.textContent = `${activeCompareIdx + 1} / ${imgs.length}`;
-
-        thumbsEl.innerHTML = multi
-          ? imgs.map((src, i) => `
-              <button type="button" data-lbidx="${i}" class="lb-thumb shrink-0 w-16 h-12 rounded-xl overflow-hidden border transition ${
-                i === activeCompareIdx ? "border-white opacity-100" : "border-white/15 opacity-55 hover:opacity-100"
-              }"><img src="${escapeHtml(src)}" class="w-full h-full object-cover" /></button>
-            `).join("")
-          : "";
-
-        thumbsEl.querySelectorAll(".lb-thumb").forEach((b) => {
-          b.addEventListener("click", () => {
-            activeCompareIdx = Number(b.dataset.lbidx);
-            renderLightbox();
-          });
-        });
+        document.getElementById("lbPrevBtn").classList.toggle("hidden", !multi); document.getElementById("lbNextBtn").classList.toggle("hidden", !multi);
+        document.getElementById("lbCounter").classList.toggle("hidden", !multi); document.getElementById("lbCounter").textContent = `${activeCompareIdx + 1} / ${imgs.length}`;
+        const thumbs = document.getElementById("lbThumbnails");
+        thumbs.innerHTML = multi ? imgs.map((src, i) => `<button type="button" data-lbidx="${i}" class="lb-thumb shrink-0 w-16 h-12 rounded-xl overflow-hidden border ${i === activeCompareIdx ? "border-white" : "border-white/15 opacity-55"}"><img src="${escapeHtml(src)}" class="w-full h-full object-cover" /></button>`).join("") : "";
+        thumbs.querySelectorAll(".lb-thumb").forEach((b) => b.addEventListener("click", () => { activeCompareIdx = Number(b.dataset.lbidx); renderLightbox(); }));
       }
+      function toggleLightboxZoom() { lbZoomed = !lbZoomed; const imgEl = document.getElementById("lbImg"); imgEl.className = lbZoomed ? "max-w-none scale-150 cursor-zoom-out" : "max-w-full max-h-[65vh] object-contain cursor-zoom-in"; document.getElementById("lbZoomBtn").textContent = lbZoomed ? "Alejar -" : "Zoom +"; }
 
-      function toggleLightboxZoom() {
-        const imgEl = document.getElementById("lbImg");
-        const btn = document.getElementById("lbZoomBtn");
-        lbZoomed = !lbZoomed;
-        if (lbZoomed) {
-          imgEl.className = "max-w-none scale-150 transition-transform duration-200 cursor-zoom-out select-none";
-          btn.textContent = "Alejar -";
-        } else {
-          imgEl.className = "max-w-full max-h-[65vh] object-contain transition-transform duration-200 cursor-zoom-in select-none";
-          btn.textContent = "Zoom +";
-        }
-      }
-
-      // ---------- SHOPPING CART ----------
-      function updateCartBadge() {
-        document.getElementById("cartBadge").textContent = String(cart.reduce((acc, item) => acc + item.qty, 0));
-      }
-
+      function updateCartBadge() { document.getElementById("cartBadge").textContent = String(cart.reduce((a, i) => a + i.qty, 0)); }
       function renderCart() {
         updateCartBadge();
-        const wrap = document.getElementById("cartItemsContainer");
-        const subtotalEl = document.getElementById("cartSubtotal");
-
-        if (!cart.length) {
-          wrap.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12">
-            <p class="text-sm font-semibold text-white">Tu carrito está vacío</p>
-            <p class="text-xs text-neutral-400 mt-1">Explora el catálogo y agrega tus pares favoritos.</p>
-          </div>`;
-          subtotalEl.textContent = "$0 MXN";
-          updateWhatsAppOrderButton();
-          return;
-        }
-
+        const wrap = document.getElementById("cartItemsContainer"), subtotalEl = document.getElementById("cartSubtotal");
+        if (!cart.length) { wrap.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-center py-12"><p class="text-sm font-semibold text-white">Tu carrito está vacío</p></div>`; subtotalEl.textContent = "$0 MXN"; updateWhatsAppOrderButton(); return; }
         let subtotal = 0;
-        wrap.innerHTML = cart.map((item, idx) => {
-          const line = item.price * item.qty;
-          subtotal += line;
-          return `
-            <div class="flex gap-3 p-3 rounded-2xl glass-pill">
-              <img src="${escapeHtml(item.img)}" alt="${escapeHtml(item.name)}" class="w-16 h-16 rounded-xl object-cover shrink-0 border border-white/15" />
-              <div class="flex-1 min-w-0">
-                <p class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</p>
-                <p class="text-[11px] text-neutral-300">Talla: ${escapeHtml(item.size)} · ${formatMXN(item.price)}</p>
-                <div class="flex items-center justify-between mt-2">
-                  <div class="flex items-center gap-2">
-                    <button type="button" data-qidx="${idx}" data-delta="-1" class="cart-qty-btn w-6 h-6 rounded-full glass-btn-secondary text-xs flex items-center justify-center">-</button>
-                    <span class="text-xs font-bold text-white min-w-[16px] text-center">${item.qty}</span>
-                    <button type="button" data-qidx="${idx}" data-delta="1" class="cart-qty-btn w-6 h-6 rounded-full glass-btn-secondary text-xs flex items-center justify-center">+</button>
-                  </div>
-                  <button type="button" data-ridx="${idx}" class="cart-rm-btn text-[11px] text-neutral-400 hover:text-red-400">Quitar</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-
-        subtotalEl.textContent = formatMXN(subtotal);
-        updateWhatsAppOrderButton();
-
-        wrap.querySelectorAll(".cart-qty-btn").forEach((b) => {
-          b.addEventListener("click", () => {
-            const idx = Number(b.dataset.qidx);
-            cart[idx].qty += Number(b.dataset.delta);
-            if (cart[idx].qty <= 0) cart.splice(idx, 1);
-            saveStorage(STORAGE_CART_KEY, cart);
-            renderCart();
-          });
-        });
-
-        wrap.querySelectorAll(".cart-rm-btn").forEach((b) => {
-          b.addEventListener("click", () => {
-            cart.splice(Number(b.dataset.ridx), 1);
-            saveStorage(STORAGE_CART_KEY, cart);
-            renderCart();
-          });
-        });
+        wrap.innerHTML = cart.map((item, idx) => { const line = item.price * item.qty; subtotal += line; return `<div class="flex gap-3 p-3 rounded-2xl glass-pill"><img src="${escapeHtml(item.img)}" class="w-16 h-16 rounded-xl object-cover shrink-0" /><div class="flex-1 min-w-0"><p class="text-xs font-bold text-white truncate">${escapeHtml(item.name)}</p><p class="text-[11px] text-neutral-300">Talla: ${escapeHtml(item.size)} · ${formatMXN(item.price)}</p><div class="flex items-center justify-between mt-2"><div class="flex items-center gap-2"><button type="button" data-qidx="${idx}" data-delta="-1" class="cart-qty-btn w-6 h-6 rounded-full glass-btn-secondary text-xs">-</button><span class="text-xs font-bold">${item.qty}</span><button type="button" data-qidx="${idx}" data-delta="1" class="cart-qty-btn w-6 h-6 rounded-full glass-btn-secondary text-xs">+</button></div><button type="button" data-ridx="${idx}" class="cart-rm-btn text-[11px] text-neutral-400 hover:text-red-400">Quitar</button></div></div></div>`; }).join("");
+        subtotalEl.textContent = formatMXN(subtotal); updateWhatsAppOrderButton();
+        wrap.querySelectorAll(".cart-qty-btn").forEach((b) => b.addEventListener("click", () => { const idx = Number(b.dataset.qidx); cart[idx].qty += Number(b.dataset.delta); if (cart[idx].qty <= 0) cart.splice(idx, 1); saveStorage(STORAGE_CART_KEY, cart); renderCart(); }));
+        wrap.querySelectorAll(".cart-rm-btn").forEach((b) => b.addEventListener("click", () => { cart.splice(Number(b.dataset.ridx), 1); saveStorage(STORAGE_CART_KEY, cart); renderCart(); }));
       }
-
       function addToCart(product, size) {
-        const cover = (Array.isArray(product.images) && product.images[0])
-          ? product.images[0]
-          : "https://placehold.co/400x400/141416/FFFFFF?text=V%CE%9BULT";
+        const cover = product.images?.[0] || "https://placehold.co/400x400/141416/FFFFFF?text=V%CE%9BULT";
         const existing = cart.find((c) => c.id === product.id && c.size === size);
-        if (existing) existing.qty += 1;
-        else cart.push({ id: product.id, name: product.name, price: Number(product.price), size, img: cover, qty: 1 });
-        saveStorage(STORAGE_CART_KEY, cart);
-        renderCart();
-        showToast("Agregado al carrito");
+        if (existing) existing.qty += 1; else cart.push({ id: product.id, name: product.name, price: Number(product.price), size, img: cover, qty: 1 });
+        saveStorage(STORAGE_CART_KEY, cart); renderCart(); showToast("Agregado al carrito");
       }
 
-      // ---------- ADMIN PANEL ----------
-      function populateAdminBrandSelect() {
-        const brandSel = document.getElementById("prodBrand");
-        brandSel.innerHTML = Object.keys(CATALOG_TREE).map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
-        populateAdminModelSelect(brandSel.value);
-      }
-
-      function populateAdminModelSelect(brand) {
-        const modelSel = document.getElementById("prodModel");
-        const models = CATALOG_TREE[brand] || ["Otro"];
-        modelSel.innerHTML = models.map((m) => `<option value="${escapeHtml(m)}">${escapeHtml(m)}</option>`).join("");
-      }
-
+      function populateAdminBrandSelect() { const b = document.getElementById("prodBrand"); b.innerHTML = Object.keys(CATALOG_TREE).map((k) => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join(""); populateAdminModelSelect(b.value); }
+      function populateAdminModelSelect(brand) { const m = document.getElementById("prodModel"); m.innerHTML = (CATALOG_TREE[brand] || ["Otro"]).map((v) => `<option value="${escapeHtml(v)}">${escapeHtml(v)}</option>`).join(""); }
       function renderPendingProdImages() {
-        const wrap = document.getElementById("prodImagesPreview");
-        document.getElementById("prodImgCount").textContent = `${pendingProdImages.length} / 20 fotos`;
-        wrap.innerHTML = pendingProdImages.map((src, i) => `
-          <div class="relative w-14 h-14 rounded-lg overflow-hidden border ${i === 0 ? "border-white" : "border-white/20"}">
-            <img src="${escapeHtml(src)}" class="w-full h-full object-cover" />
-            <button type="button" data-pimg="${i}" class="rm-pimg absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/85 text-white text-[10px] flex items-center justify-center leading-none">&times;</button>
-          </div>
-        `).join("");
-        wrap.querySelectorAll(".rm-pimg").forEach((b) => {
-          b.addEventListener("click", () => {
-            pendingProdImages.splice(Number(b.dataset.pimg), 1);
-            renderPendingProdImages();
-          });
-        });
+        const wrap = document.getElementById("prodImagesPreview"); document.getElementById("prodImgCount").textContent = `${pendingProdImages.length} / 20 fotos`;
+        wrap.innerHTML = pendingProdImages.map((src, i) => `<div class="relative w-14 h-14 rounded-lg overflow-hidden border ${i === 0 ? "border-white" : "border-white/20"}"><img src="${escapeHtml(src)}" class="w-full h-full object-cover" /><button type="button" data-pimg="${i}" class="rm-pimg absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/85 text-white text-[10px]">&times;</button></div>`).join("");
+        wrap.querySelectorAll(".rm-pimg").forEach((b) => b.addEventListener("click", () => { pendingProdImages.splice(Number(b.dataset.pimg), 1); renderPendingProdImages(); }));
       }
-
       function renderPendingCompImages() {
-        const wrap = document.getElementById("compImagesPreview");
-        document.getElementById("compImgCount").textContent = `${pendingCompImages.length} / 20 fotos`;
-        wrap.innerHTML = pendingCompImages.map((src, i) => `
-          <div class="relative w-16 h-12 rounded-lg overflow-hidden border ${i === 0 ? "border-white" : "border-white/20"}">
-            <img src="${escapeHtml(src)}" class="w-full h-full object-cover" />
-            <button type="button" data-cimg="${i}" class="rm-cimg absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/85 text-white text-[10px] flex items-center justify-center leading-none">&times;</button>
-          </div>
-        `).join("");
-        wrap.querySelectorAll(".rm-cimg").forEach((b) => {
-          b.addEventListener("click", () => {
-            pendingCompImages.splice(Number(b.dataset.cimg), 1);
-            renderPendingCompImages();
-          });
-        });
+        const wrap = document.getElementById("compImagesPreview"); document.getElementById("compImgCount").textContent = `${pendingCompImages.length} / 20 fotos`;
+        wrap.innerHTML = pendingCompImages.map((src, i) => `<div class="relative w-16 h-12 rounded-lg overflow-hidden border ${i === 0 ? "border-white" : "border-white/20"}"><img src="${escapeHtml(src)}" class="w-full h-full object-cover" /><button type="button" data-cimg="${i}" class="rm-cimg absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/85 text-white text-[10px]">&times;</button></div>`).join("");
+        wrap.querySelectorAll(".rm-cimg").forEach((b) => b.addEventListener("click", () => { pendingCompImages.splice(Number(b.dataset.cimg), 1); renderPendingCompImages(); }));
       }
-
-      function resetProductForm() {
-        document.getElementById("productForm").reset();
-        document.getElementById("prodEditId").value = "";
-        document.getElementById("prodFormTitle").textContent = "Nuevo Producto";
-        document.getElementById("prodResetBtn").classList.add("hidden");
-        document.getElementById("prodVideoStatus").classList.add("hidden");
-        pendingProdImages = [];
-        pendingProdVideo = "";
-        populateAdminBrandSelect();
-        renderPendingProdImages();
-      }
-
-      function resetCompareForm() {
-        document.getElementById("compareForm").reset();
-        document.getElementById("compEditId").value = "";
-        document.getElementById("compFormTitle").textContent = "Nueva Comparativa";
-        document.getElementById("compResetBtn").classList.add("hidden");
-        pendingCompImages = [];
-        renderPendingCompImages();
-      }
-
+      function resetProductForm() { document.getElementById("productForm").reset(); document.getElementById("prodEditId").value = ""; document.getElementById("prodFormTitle").textContent = "Nuevo Producto"; document.getElementById("prodResetBtn").classList.add("hidden"); document.getElementById("prodVideoStatus").classList.add("hidden"); pendingProdImages = []; pendingProdVideo = ""; populateAdminBrandSelect(); renderPendingProdImages(); }
+      function resetCompareForm() { document.getElementById("compareForm").reset(); document.getElementById("compEditId").value = ""; document.getElementById("compFormTitle").textContent = "Nueva Comparativa"; document.getElementById("compResetBtn").classList.add("hidden"); pendingCompImages = []; renderPendingCompImages(); }
       function renderAdminProductsList() {
-        const list = document.getElementById("adminProductsList");
-        document.getElementById("adminProdCount").textContent = String(products.length);
-        list.innerHTML = products.map((p, idx) => {
-          const cover = (Array.isArray(p.images) && p.images[0]) ? p.images[0] : "https://placehold.co/200x200/141416/FFFFFF?text=V";
-          return `
-            <div class="flex items-center gap-3 p-3 rounded-2xl glass-pill">
-              <img src="${escapeHtml(cover)}" class="w-14 h-14 rounded-xl object-cover border border-white/15 shrink-0" />
-              <div class="flex-1 min-w-0">
-                <p class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</p>
-                <p class="text-[11px] text-neutral-300 truncate">${escapeHtml(p.brand)} · ${escapeHtml(p.model)} · ${formatMXN(p.price)}</p>
-              </div>
-              <button type="button" data-pedit="${idx}" class="adm-edit-prod px-3 py-1.5 rounded-full glass-btn-secondary text-[11px]">Editar</button>
-              <button type="button" data-pdel="${idx}" class="adm-del-prod px-3 py-1.5 rounded-full glass-pill text-[11px] text-neutral-300 hover:text-red-400">Borrar</button>
-            </div>
-          `;
-        }).join("");
-
-        list.querySelectorAll(".adm-edit-prod").forEach((b) => {
-          b.addEventListener("click", () => {
-            const p = products[Number(b.dataset.pedit)];
-            if (!p) return;
-            document.getElementById("prodEditId").value = p.id;
-            document.getElementById("prodBrand").value = p.brand;
-            populateAdminModelSelect(p.brand);
-            document.getElementById("prodModel").value = p.model;
-            document.getElementById("prodName").value = p.name;
-            document.getElementById("prodPrice").value = p.price;
-            document.getElementById("prodSizes").value = (p.sizes || []).join(", ");
-            document.getElementById("prodDesc").value = p.desc || "";
-            document.getElementById("prodVideoUrl").value = p.video && !p.video.startsWith("blob:") ? p.video : "";
-            pendingProdImages = [...(p.images || [])];
-            pendingProdVideo = p.video || "";
-            renderPendingProdImages();
-            document.getElementById("prodFormTitle").textContent = "Editar Producto";
-            document.getElementById("prodResetBtn").classList.remove("hidden");
-          });
-        });
-
-        list.querySelectorAll(".adm-del-prod").forEach((b) => {
-          b.addEventListener("click", () => {
-            products.splice(Number(b.dataset.pdel), 1);
-            saveStorage(STORAGE_PRODUCTS_KEY, products);
-            renderProducts();
-            renderAdminProductsList();
-            showToast("Producto eliminado");
-          });
-        });
+        const list = document.getElementById("adminProductsList"); document.getElementById("adminProdCount").textContent = String(products.length);
+        list.innerHTML = products.map((p, idx) => `<div class="flex items-center gap-3 p-3 rounded-2xl glass-pill"><img src="${escapeHtml(p.images?.[0] || "https://placehold.co/200x200/141416/FFFFFF?text=V")}" class="w-14 h-14 rounded-xl object-cover shrink-0" /><div class="flex-1 min-w-0"><p class="text-xs font-bold text-white truncate">${escapeHtml(p.name)}</p><p class="text-[11px] text-neutral-300 truncate">${escapeHtml(p.brand)} · ${escapeHtml(p.model)} · ${formatMXN(p.price)}</p></div><button type="button" data-pedit="${idx}" class="adm-edit-prod px-3 py-1.5 rounded-full glass-btn-secondary text-[11px]">Editar</button><button type="button" data-pdel="${idx}" class="adm-del-prod px-3 py-1.5 rounded-full glass-pill text-[11px] hover:text-red-400">Borrar</button></div>`).join("");
+        list.querySelectorAll(".adm-edit-prod").forEach((b) => b.addEventListener("click", () => { const p = products[Number(b.dataset.pedit)]; if (!p) return; document.getElementById("prodEditId").value = p.id; document.getElementById("prodBrand").value = p.brand; populateAdminModelSelect(p.brand); document.getElementById("prodModel").value = p.model; document.getElementById("prodName").value = p.name; document.getElementById("prodPrice").value = p.price; document.getElementById("prodSizes").value = (p.sizes || []).join(", "); document.getElementById("prodDesc").value = p.desc || ""; pendingProdImages = [...(p.images || [])]; pendingProdVideo = p.video || ""; renderPendingProdImages(); document.getElementById("prodFormTitle").textContent = "Editar Producto"; document.getElementById("prodResetBtn").classList.remove("hidden"); }));
+        list.querySelectorAll(".adm-del-prod").forEach((b) => b.addEventListener("click", () => { products.splice(Number(b.dataset.pdel), 1); saveStorage(STORAGE_PRODUCTS_KEY, products); renderProducts(); renderAdminProductsList(); showToast("Producto eliminado"); }));
       }
-
       function renderAdminCompareList() {
-        const list = document.getElementById("adminCompareList");
-        document.getElementById("adminCompCount").textContent = String(comparisons.length);
-        list.innerHTML = comparisons.map((c, idx) => {
-          const imgs = Array.isArray(c.images) && c.images.length ? c.images : ["https://placehold.co/300x200/141416/FFFFFF?text=R+vs+R"];
-          return `
-            <div class="flex items-center gap-3 p-3 rounded-2xl glass-pill">
-              <img src="${escapeHtml(imgs[0])}" class="w-20 h-14 rounded-xl object-cover border border-white/15 shrink-0" />
-              <div class="flex-1 min-w-0">
-                <p class="text-xs font-bold text-white truncate">${escapeHtml(c.title)}</p>
-                <p class="text-[11px] text-neutral-300 truncate">${escapeHtml(c.batch || "Sin etiqueta")} · ${imgs.length} ${imgs.length === 1 ? "foto" : "fotos"}</p>
-              </div>
-              <button type="button" data-cedit="${idx}" class="adm-edit-comp px-3 py-1.5 rounded-full glass-btn-secondary text-[11px]">Editar</button>
-              <button type="button" data-cdel="${idx}" class="adm-del-comp px-3 py-1.5 rounded-full glass-pill text-[11px] text-neutral-300 hover:text-red-400">Borrar</button>
-            </div>
-          `;
-        }).join("");
-
-        list.querySelectorAll(".adm-edit-comp").forEach((b) => {
-          b.addEventListener("click", () => {
-            const c = comparisons[Number(b.dataset.cedit)];
-            if (!c) return;
-            document.getElementById("compEditId").value = c.id;
-            document.getElementById("compTitle").value = c.title;
-            document.getElementById("compBatch").value = c.batch || "";
-            document.getElementById("compNotes").value = c.notes || "";
-            pendingCompImages = [...(c.images || [])];
-            renderPendingCompImages();
-            document.getElementById("compFormTitle").textContent = "Editar Comparativa";
-            document.getElementById("compResetBtn").classList.remove("hidden");
-          });
-        });
-
-        list.querySelectorAll(".adm-del-comp").forEach((b) => {
-          b.addEventListener("click", () => {
-            comparisons.splice(Number(b.dataset.cdel), 1);
-            saveStorage(STORAGE_COMPARISONS_KEY, comparisons);
-            renderComparisons();
-            renderAdminCompareList();
-            showToast("Comparativa eliminada");
-          });
-        });
+        const list = document.getElementById("adminCompareList"); document.getElementById("adminCompCount").textContent = String(comparisons.length);
+        list.innerHTML = comparisons.map((c, idx) => `<div class="flex items-center gap-3 p-3 rounded-2xl glass-pill"><img src="${escapeHtml(c.images?.[0] || "https://placehold.co/300x200/141416/FFFFFF?text=R+vs+R")}" class="w-20 h-14 rounded-xl object-cover shrink-0" /><div class="flex-1 min-w-0"><p class="text-xs font-bold text-white truncate">${escapeHtml(c.title)}</p><p class="text-[11px] text-neutral-300 truncate">${escapeHtml(c.batch || "Sin etiqueta")}</p></div><button type="button" data-cedit="${idx}" class="adm-edit-comp px-3 py-1.5 rounded-full glass-btn-secondary text-[11px]">Editar</button><button type="button" data-cdel="${idx}" class="adm-del-comp px-3 py-1.5 rounded-full glass-pill text-[11px] hover:text-red-400">Borrar</button></div>`).join("");
+        list.querySelectorAll(".adm-edit-comp").forEach((b) => b.addEventListener("click", () => { const c = comparisons[Number(b.dataset.cedit)]; if (!c) return; document.getElementById("compEditId").value = c.id; document.getElementById("compTitle").value = c.title; document.getElementById("compBatch").value = c.batch || ""; document.getElementById("compNotes").value = c.notes || ""; pendingCompImages = [...(c.images || [])]; renderPendingCompImages(); document.getElementById("compFormTitle").textContent = "Editar Comparativa"; document.getElementById("compResetBtn").classList.remove("hidden"); }));
+        list.querySelectorAll(".adm-del-comp").forEach((b) => b.addEventListener("click", () => { comparisons.splice(Number(b.dataset.cdel), 1); saveStorage(STORAGE_COMPARISONS_KEY, comparisons); renderComparisons(); renderAdminCompareList(); showToast("Comparativa eliminada"); }));
       }
 
-      // ---------- EVENT LISTENERS ----------
-      document.getElementById("catalogSearchInput").addEventListener("input", (e) => {
-        searchQuery = e.target.value;
-        renderProducts();
-      });
-
-      document.getElementById("resetFiltersBtn").addEventListener("click", () => {
-        selectedBrand = "Todos";
-        selectedModel = "Todos";
-        searchQuery = "";
-        document.getElementById("catalogSearchInput").value = "";
-        renderBrandFilters();
-        renderModelFilters();
-        renderProducts();
-      });
-
+      document.getElementById("catalogSearchInput").addEventListener("input", (e) => { searchQuery = e.target.value; renderProducts(); });
+      document.getElementById("resetFiltersBtn").addEventListener("click", () => { selectedBrand = "Todos"; selectedModel = "Todos"; searchQuery = ""; document.getElementById("catalogSearchInput").value = ""; renderBrandFilters(); renderModelFilters(); renderProducts(); });
       document.getElementById("closeProductModalBtn").addEventListener("click", closeProductModal);
-      document.getElementById("productDetailModal").addEventListener("click", (e) => {
-        if (e.target.id === "productDetailModal") closeProductModal();
-      });
-      document.getElementById("pdPrevBtn").addEventListener("click", () => {
-        if (!activeProductMedia.length) return;
-        activeProductMediaIdx = (activeProductMediaIdx - 1 + activeProductMedia.length) % activeProductMedia.length;
-        renderProductMedia();
-      });
-      document.getElementById("pdNextBtn").addEventListener("click", () => {
-        if (!activeProductMedia.length) return;
-        activeProductMediaIdx = (activeProductMediaIdx + 1) % activeProductMedia.length;
-        renderProductMedia();
-      });
-      document.getElementById("pdAddToCartBtn").addEventListener("click", () => {
-        if (!activeProduct) return;
-        addToCart(activeProduct, activeProductSize);
-        closeProductModal();
-        document.getElementById("cartDrawerBackdrop").classList.remove("hidden");
-      });
-
+      document.getElementById("productDetailModal").addEventListener("click", (e) => { if (e.target.id === "productDetailModal") closeProductModal(); });
+      document.getElementById("pdPrevBtn").addEventListener("click", () => { activeProductMediaIdx = (activeProductMediaIdx - 1 + activeProductMedia.length) % activeProductMedia.length; renderProductMedia(); });
+      document.getElementById("pdNextBtn").addEventListener("click", () => { activeProductMediaIdx = (activeProductMediaIdx + 1) % activeProductMedia.length; renderProductMedia(); });
+      document.getElementById("pdAddToCartBtn").addEventListener("click", () => { if (!activeProduct) return; addToCart(activeProduct, activeProductSize); closeProductModal(); document.getElementById("cartDrawerBackdrop").classList.remove("hidden"); });
       document.getElementById("closeCompareLightboxBtn").addEventListener("click", closeLightbox);
-      document.getElementById("compareLightboxModal").addEventListener("click", (e) => {
-        if (e.target.id === "compareLightboxModal") closeLightbox();
-      });
+      document.getElementById("compareLightboxModal").addEventListener("click", (e) => { if (e.target.id === "compareLightboxModal") closeLightbox(); });
       document.getElementById("lbZoomBtn").addEventListener("click", toggleLightboxZoom);
       document.getElementById("lbImg").addEventListener("click", toggleLightboxZoom);
-      document.getElementById("lbPrevBtn").addEventListener("click", () => {
-        if (!activeComparison || !activeComparison.images.length) return;
-        activeCompareIdx = (activeCompareIdx - 1 + activeComparison.images.length) % activeComparison.images.length;
-        renderLightbox();
-      });
-      document.getElementById("lbNextBtn").addEventListener("click", () => {
-        if (!activeComparison || !activeComparison.images.length) return;
-        activeCompareIdx = (activeCompareIdx + 1) % activeComparison.images.length;
-        renderLightbox();
-      });
+      document.getElementById("lbPrevBtn").addEventListener("click", () => { activeCompareIdx = (activeCompareIdx - 1 + activeComparison.images.length) % activeComparison.images.length; renderLightbox(); });
+      document.getElementById("lbNextBtn").addEventListener("click", () => { activeCompareIdx = (activeCompareIdx + 1) % activeComparison.images.length; renderLightbox(); });
+      document.getElementById("openCartBtn").addEventListener("click", () => { updateWhatsAppOrderButton(); document.getElementById("cartDrawerBackdrop").classList.remove("hidden"); });
+      document.getElementById("closeCartBtn").addEventListener("click", () => document.getElementById("cartDrawerBackdrop").classList.add("hidden"));
+      document.getElementById("cartDrawerBackdrop").addEventListener("click", (e) => { if (e.target.id === "cartDrawerBackdrop") document.getElementById("cartDrawerBackdrop").classList.add("hidden"); });
+      document.getElementById("cartDestinationInput").addEventListener("input", updateWhatsAppOrderButton);
+      document.getElementById("whatsapp-order-btn").addEventListener("click", (e) => { if (!cart.length) { e.preventDefault(); showToast("Agrega al menos un producto"); } });
+      document.getElementById("copy-order-btn").addEventListener("click", () => { if (!cart.length) return showToast("Agrega al menos un producto"); copyTextToClipboard(buildOrderText()); });
 
-      document.getElementById("openCartBtn").addEventListener("click", () => {
-        updateWhatsAppOrderButton();
-        document.getElementById("cartDrawerBackdrop").classList.remove("hidden");
-      });
-      document.getElementById("closeCartBtn").addEventListener("click", () => {
-        document.getElementById("cartDrawerBackdrop").classList.add("hidden");
-      });
-      document.getElementById("cartDrawerBackdrop").addEventListener("click", (e) => {
-        if (e.target.id === "cartDrawerBackdrop") document.getElementById("cartDrawerBackdrop").classList.add("hidden");
-      });
-      document.getElementById("cartDestinationInput").addEventListener("input", () => {
-        updateWhatsAppOrderButton();
-      });
-      document.getElementById("whatsapp-order-btn").addEventListener("click", (e) => {
-        if (!cart.length) {
-          e.preventDefault();
-          showToast("Agrega al menos un producto");
-          return;
-        }
-        updateWhatsAppOrderButton();
-      });
-      document.getElementById("copy-order-btn").addEventListener("click", () => {
-        if (!cart.length) return showToast("Agrega al menos un producto");
-        copyTextToClipboard(buildOrderText());
-      });
-
-      // Admin Login & Tabs
-      document.getElementById("openAdminBtn").addEventListener("click", () => {
-        document.getElementById("adminLoginError").classList.add("hidden");
-        document.getElementById("adminLoginForm").reset();
-        const modal = document.getElementById("adminLoginModal");
-        modal.classList.remove("hidden");
-        modal.classList.add("flex");
-      });
-      document.getElementById("closeAdminLoginBtn").addEventListener("click", () => {
-        const modal = document.getElementById("adminLoginModal");
-        modal.classList.add("hidden");
-        modal.classList.remove("flex");
-      });
+      document.getElementById("openAdminBtn").addEventListener("click", () => { document.getElementById("adminLoginError").classList.add("hidden"); document.getElementById("adminLoginForm").reset(); const m = document.getElementById("adminLoginModal"); m.classList.remove("hidden"); m.classList.add("flex"); });
+      document.getElementById("closeAdminLoginBtn").addEventListener("click", () => { const m = document.getElementById("adminLoginModal"); m.classList.add("hidden"); m.classList.remove("flex"); });
       document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
         e.preventDefault();
-        const email = document.getElementById("adminEmailInput").value.trim().toLowerCase();
-        const pass = document.getElementById("adminPassInput").value;
-        if (email === ADMIN_EMAIL && pass === ADMIN_PASS) {
-          document.getElementById("adminLoginModal").classList.add("hidden");
-          document.getElementById("adminLoginModal").classList.remove("flex");
-          populateAdminBrandSelect();
-          renderAdminProductsList();
-          renderAdminCompareList();
-          const panel = document.getElementById("adminPanelModal");
-          panel.classList.remove("hidden");
-          panel.classList.add("flex");
-        } else {
-          document.getElementById("adminLoginError").classList.remove("hidden");
-        }
+        if (document.getElementById("adminEmailInput").value.trim().toLowerCase() === ADMIN_EMAIL && document.getElementById("adminPassInput").value === ADMIN_PASS) {
+          document.getElementById("adminLoginModal").classList.add("hidden"); document.getElementById("adminLoginModal").classList.remove("flex");
+          populateAdminBrandSelect(); renderAdminProductsList(); renderAdminCompareList();
+          const panel = document.getElementById("adminPanelModal"); panel.classList.remove("hidden"); panel.classList.add("flex");
+        } else document.getElementById("adminLoginError").classList.remove("hidden");
       });
+      document.getElementById("closeAdminPanelBtn").addEventListener("click", () => { const panel = document.getElementById("adminPanelModal"); panel.classList.add("hidden"); panel.classList.remove("flex"); });
+      document.getElementById("adminTabProductsBtn").addEventListener("click", () => { document.getElementById("adminProductsTab").classList.remove("hidden"); document.getElementById("adminCompareTab").classList.add("hidden"); });
+      document.getElementById("adminTabCompareBtn").addEventListener("click", () => { document.getElementById("adminCompareTab").classList.remove("hidden"); document.getElementById("adminProductsTab").classList.add("hidden"); });
 
-      document.getElementById("closeAdminPanelBtn").addEventListener("click", () => {
-        const panel = document.getElementById("adminPanelModal");
-        panel.classList.add("hidden");
-        panel.classList.remove("flex");
-      });
-
-      const tabProdBtn = document.getElementById("adminTabProductsBtn");
-      const tabCompBtn = document.getElementById("adminTabCompareBtn");
-      const tabProdView = document.getElementById("adminProductsTab");
-      const tabCompView = document.getElementById("adminCompareTab");
-
-      tabProdBtn.addEventListener("click", () => {
-        tabProdView.classList.remove("hidden");
-        tabCompView.classList.add("hidden");
-        tabProdBtn.className = "px-4 py-1.5 rounded-full glass-pill-active text-[11px] font-bold uppercase tracking-wider";
-        tabCompBtn.className = "px-4 py-1.5 rounded-full glass-pill text-neutral-200 text-[11px] font-bold uppercase tracking-wider";
-      });
-      tabCompBtn.addEventListener("click", () => {
-        tabCompView.classList.remove("hidden");
-        tabProdView.classList.add("hidden");
-        tabCompBtn.className = "px-4 py-1.5 rounded-full glass-pill-active text-[11px] font-bold uppercase tracking-wider";
-        tabProdBtn.className = "px-4 py-1.5 rounded-full glass-pill text-neutral-200 text-[11px] font-bold uppercase tracking-wider";
-      });
-
-      // Product Form Handlers
       document.getElementById("prodBrand").addEventListener("change", (e) => populateAdminModelSelect(e.target.value));
       document.getElementById("prodResetBtn").addEventListener("click", resetProductForm);
-      document.getElementById("prodImagesInput").addEventListener("change", async (e) => {
-        for (const f of Array.from(e.target.files || [])) {
-          if (pendingProdImages.length >= 20) {
-            showToast("Máximo 20 fotos por producto");
-            break;
-          }
-          try {
-            pendingProdImages.push(await compressImageFile(f));
-          } catch (err) {
-            showToast("Error cargando foto");
-          }
-        }
-        renderPendingProdImages();
-        e.target.value = "";
-      });
-      document.getElementById("prodAddUrlBtn").addEventListener("click", () => {
-        const input = document.getElementById("prodImageUrl");
-        const url = input.value.trim();
-        if (!url) return;
-        if (pendingProdImages.length >= 20) return showToast("Máximo 20 fotos por producto");
-        pendingProdImages.push(url);
-        input.value = "";
-        renderPendingProdImages();
-      });
-      document.getElementById("prodVideoInput").addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        pendingProdVideo = URL.createObjectURL(file);
-        const status = document.getElementById("prodVideoStatus");
-        status.textContent = "Video listo: " + file.name;
-        status.classList.remove("hidden");
-      });
+      document.getElementById("prodImagesInput").addEventListener("change", async (e) => { for (const f of Array.from(e.target.files || [])) { if (pendingProdImages.length >= 20) break; pendingProdImages.push(await compressImageFile(f)); } renderPendingProdImages(); e.target.value = ""; });
+      document.getElementById("prodAddUrlBtn").addEventListener("click", () => { const u = document.getElementById("prodImageUrl").value.trim(); if (!u) return; pendingProdImages.push(u); document.getElementById("prodImageUrl").value = ""; renderPendingProdImages(); });
+      document.getElementById("prodVideoInput").addEventListener("change", (e) => { const f = e.target.files?.[0]; if (!f) return; pendingProdVideo = URL.createObjectURL(f); const s = document.getElementById("prodVideoStatus"); s.textContent = "Video listo: " + f.name; s.classList.remove("hidden"); });
       document.getElementById("productForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const editId = document.getElementById("prodEditId").value;
         const sizes = document.getElementById("prodSizes").value.split(",").map((s) => s.trim()).filter(Boolean);
-        const payload = {
-          id: editId || "p-" + Date.now(),
-          brand: document.getElementById("prodBrand").value,
-          model: document.getElementById("prodModel").value,
-          name: document.getElementById("prodName").value.trim(),
-          price: Number(document.getElementById("prodPrice").value),
-          sizes: sizes.length ? sizes : ["Única"],
-          desc: document.getElementById("prodDesc").value.trim(),
-          images: pendingProdImages.length ? [...pendingProdImages] : ["https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT"],
-          video: document.getElementById("prodVideoUrl").value.trim() || pendingProdVideo || ""
-        };
-        if (editId) {
-          products = products.map((p) => (p.id === editId ? payload : p));
-          showToast("Producto actualizado");
-        } else {
-          products.unshift(payload);
-          showToast("Producto guardado");
-        }
-        saveStorage(STORAGE_PRODUCTS_KEY, products);
-        renderProducts();
-        renderAdminProductsList();
-        resetProductForm();
+        const payload = { id: editId || "p-" + Date.now(), brand: document.getElementById("prodBrand").value, model: document.getElementById("prodModel").value, name: document.getElementById("prodName").value.trim(), price: Number(document.getElementById("prodPrice").value), sizes: sizes.length ? sizes : ["Única"], desc: document.getElementById("prodDesc").value.trim(), images: pendingProdImages.length ? [...pendingProdImages] : ["https://placehold.co/800x800/141416/FFFFFF?text=V%CE%9BULT"], video: document.getElementById("prodVideoUrl").value.trim() || pendingProdVideo || "" };
+        if (editId) { products = products.map((p) => (p.id === editId ? payload : p)); showToast("Producto actualizado"); } else { products.unshift(payload); showToast("Producto guardado"); }
+        saveStorage(STORAGE_PRODUCTS_KEY, products); renderProducts(); renderAdminProductsList(); resetProductForm();
       });
 
-      // Comparison Form Handlers
       document.getElementById("compResetBtn").addEventListener("click", resetCompareForm);
-      document.getElementById("compImagesInput").addEventListener("change", async (e) => {
-        for (const f of Array.from(e.target.files || [])) {
-          if (pendingCompImages.length >= 20) {
-            showToast("Máximo 20 fotos por comparativa");
-            break;
-          }
-          try {
-            pendingCompImages.push(await compressImageFile(f));
-          } catch (err) {
-            showToast("Error cargando foto");
-          }
-        }
-        renderPendingCompImages();
-        e.target.value = "";
-      });
-      document.getElementById("compAddUrlBtn").addEventListener("click", () => {
-        const input = document.getElementById("compImageUrl");
-        const url = input.value.trim();
-        if (!url) return;
-        if (pendingCompImages.length >= 20) return showToast("Máximo 20 fotos por comparativa");
-        pendingCompImages.push(url);
-        input.value = "";
-        renderPendingCompImages();
-      });
+      document.getElementById("compImagesInput").addEventListener("change", async (e) => { for (const f of Array.from(e.target.files || [])) { if (pendingCompImages.length >= 20) break; pendingCompImages.push(await compressImageFile(f)); } renderPendingCompImages(); e.target.value = ""; });
+      document.getElementById("compAddUrlBtn").addEventListener("click", () => { const u = document.getElementById("compImageUrl").value.trim(); if (!u) return; pendingCompImages.push(u); document.getElementById("compImageUrl").value = ""; renderPendingCompImages(); });
       document.getElementById("compareForm").addEventListener("submit", (e) => {
         e.preventDefault();
         const editId = document.getElementById("compEditId").value;
-        const payload = {
-          id: editId || "c-" + Date.now(),
-          title: document.getElementById("compTitle").value.trim(),
-          batch: document.getElementById("compBatch").value.trim(),
-          notes: document.getElementById("compNotes").value.trim(),
-          images: pendingCompImages.length ? [...pendingCompImages] : ["https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL"]
-        };
-        if (editId) {
-          comparisons = comparisons.map((c) => (c.id === editId ? payload : c));
-          showToast("Comparativa actualizada");
-        } else {
-          comparisons.unshift(payload);
-          showToast("Comparativa guardada");
-        }
-        saveStorage(STORAGE_COMPARISONS_KEY, comparisons);
-        renderComparisons();
-        renderAdminCompareList();
-        resetCompareForm();
+        const payload = { id: editId || "c-" + Date.now(), title: document.getElementById("compTitle").value.trim(), batch: document.getElementById("compBatch").value.trim(), notes: document.getElementById("compNotes").value.trim(), images: pendingCompImages.length ? [...pendingCompImages] : ["https://placehold.co/1200x800/141416/FFFFFF?text=REPS+vs+RETAIL"] };
+        if (editId) { comparisons = comparisons.map((c) => (c.id === editId ? payload : c)); showToast("Comparativa actualizada"); } else { comparisons.unshift(payload); showToast("Comparativa guardada"); }
+        saveStorage(STORAGE_COMPARISONS_KEY, comparisons); renderComparisons(); renderAdminCompareList(); resetCompareForm();
       });
 
-      // ---------- INITIAL RENDER ----------
-      renderBrandFilters();
-      renderModelFilters();
-      renderProducts();
-      renderComparisons();
-      renderCart();
-      populateAdminBrandSelect();
+      window.vvApplyRemoteCatalog = function (type, items) {
+        if (!Array.isArray(items)) return;
+        if (type === "products") {
+          localStorage.setItem(STORAGE_PRODUCTS_KEY, JSON.stringify(items));
+          products = items;
+          renderProducts();
+          renderAdminProductsList();
+        } else if (type === "comparisons") {
+          localStorage.setItem(STORAGE_COMPARISONS_KEY, JSON.stringify(items));
+          comparisons = items;
+          renderComparisons();
+          renderAdminCompareList();
+        }
+      };
+
+      renderBrandFilters(); renderModelFilters(); renderProducts(); renderComparisons(); renderCart(); populateAdminBrandSelect();
     });
   </script>
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-  apiKey: "AIzaSyAj7cI5-_hr3roxM8CyFhTaDBcybjFwUpM",
-  authDomain: "vlackvault-51798.firebaseapp.com",
-  projectId: "vlackvault-51798",
-  storageBucket: "vlackvault-51798.firebasestorage.app",
-  messagingSenderId: "649217226886",
-  appId: "1:649217226886:web:6613b7ea2a441a35f23907"
-};
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const app = initializeApp(firebaseConfig);
-const db = getFirestore(app);
-const prodRef = doc(db, "vlackvault", "products");
-const compRef = doc(db, "vlackvault", "comparisons");
+    const firebaseConfig = {
+      apiKey: "AIzaSyAj7cI5-_hr3roxM8CyFhTaDBcybjFwUpM",
+      authDomain: "vlackvault-51798.firebaseapp.com",
+      projectId: "vlackvault-51798",
+      storageBucket: "vlackvault-51798.firebasestorage.app",
+      messagingSenderId: "649217226886",
+      appId: "1:649217226886:web:6613b7ea2a441a35f23907"
+    };
 
-let ignoreNextSnapshot = false;
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const prodRef = doc(db, "vlackvault", "products");
+    const compRef = doc(db, "vlackvault", "comparisons");
 
-window.vvSyncProducts = async (items) => {
-  try {
-    ignoreNextSnapshot = true;
-    await setDoc(prodRef, { items, updatedAt: Date.now() });
-  } catch (err) {
-    alert("Error guardando en Firebase: " + (err.message || err));
-  }
-};
+    let lastLocalProductsJson = localStorage.getItem("vlackvault_products_v3") || "";
+    let lastLocalComparisonsJson = localStorage.getItem("vlackvault_comparisons_v3") || "";
 
-window.vvSyncComparisons = async (items) => {
-  try {
-    ignoreNextSnapshot = true;
-    await setDoc(compRef, { items, updatedAt: Date.now() });
-  } catch (err) {
-    alert("Error guardando comparativas en Firebase: " + (err.message || err));
-  }
-};
+    window.vvSyncProducts = async (items) => {
+      const json = JSON.stringify(items);
+      lastLocalProductsJson = json;
+      try {
+        await setDoc(prodRef, { items, updatedAt: Date.now() });
+      } catch (err) {
+        alert("Error guardando productos en Firebase: " + (err.message || err));
+      }
+    };
 
-onSnapshot(prodRef, (snap) => {
-  if (ignoreNextSnapshot) { ignoreNextSnapshot = false; return; }
-  if (!snap.exists()) return;
-  const items = snap.data().items;
-  if (!Array.isArray(items)) return;
-  const next = JSON.stringify(items);
-  if (localStorage.getItem("vlackvault_products_v3") !== next) {
-    localStorage.setItem("vlackvault_products_v3", next);
-    location.reload();
-  }
-});
+    window.vvSyncComparisons = async (items) => {
+      const json = JSON.stringify(items);
+      lastLocalComparisonsJson = json;
+      try {
+        await setDoc(compRef, { items, updatedAt: Date.now() });
+      } catch (err) {
+        alert("Error guardando comparativas en Firebase: " + (err.message || err));
+      }
+    };
 
-onSnapshot(compRef, (snap) => {
-  if (ignoreNextSnapshot) { ignoreNextSnapshot = false; return; }
-  if (!snap.exists()) return;
-  const items = snap.data().items;
-  if (!Array.isArray(items)) return;
-  const next = JSON.stringify(items);
-  if (localStorage.getItem("vlackvault_comparisons_v3") !== next) {
-    localStorage.setItem("vlackvault_comparisons_v3", next);
-    location.reload();
-  }
-});
+    onSnapshot(prodRef, (snap) => {
+      if (!snap.exists()) return;
+      const items = snap.data().items;
+      if (!Array.isArray(items)) return;
+      const json = JSON.stringify(items);
+      if (json !== lastLocalProductsJson && json !== localStorage.getItem("vlackvault_products_v3")) {
+        lastLocalProductsJson = json;
+        window.vvApplyRemoteCatalog?.("products", items);
+      }
+    }, (err) => console.error("Snapshot products:", err));
+
+    onSnapshot(compRef, (snap) => {
+      if (!snap.exists()) return;
+      const items = snap.data().items;
+      if (!Array.isArray(items)) return;
+      const json = JSON.stringify(items);
+      if (json !== lastLocalComparisonsJson && json !== localStorage.getItem("vlackvault_comparisons_v3")) {
+        lastLocalComparisonsJson = json;
+        window.vvApplyRemoteCatalog?.("comparisons", items);
+      }
+    }, (err) => console.error("Snapshot comparisons:", err));
   </script>
 </body>
 </html>
