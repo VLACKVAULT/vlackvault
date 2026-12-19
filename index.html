@@ -2024,5 +2024,82 @@
       populateAdminBrandSelect();
     });
   </script>
+    <!-- ==================== CONEXIÓN FIREBASE FIRESTORE (VLACKVAULT) ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      deleteDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAj7cI5-_hr3roxM8CyFhTaDBcybjFwUpM",
+      authDomain: "vlackvault-51798.firebaseapp.com",
+      projectId: "vlackvault-51798",
+      storageBucket: "vlackvault-51798.firebasestorage.app",
+      messagingSenderId: "649217226886",
+      appId: "1:649217226886:web:6613b7ea2a441a35f23907"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const PRODUCTS_COL = collection(db, "products");
+    const COMPARISONS_COL = collection(db, "comparisons");
+
+    // 1. Escuchar cambios en tiempo real desde Firebase y guardarlos en localStorage
+    //    para que tu catálogo existente los pinte automáticamente.
+    onSnapshot(PRODUCTS_COL, (snapshot) => {
+      if (snapshot.empty) return;
+      const items = [];
+      snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+      items.sort((a, b) => (b._ts || 0) - (a._ts || 0));
+      localStorage.setItem("vlackvault_products_v3", JSON.stringify(items));
+      // Avisar si ya se cargó
+      if (!window.__vvProdsLoaded) {
+        window.__vvProdsLoaded = true;
+      }
+    });
+
+    onSnapshot(COMPARISONS_COL, (snapshot) => {
+      if (snapshot.empty) return;
+      const items = [];
+      snapshot.forEach((d) => items.push({ id: d.id, ...d.data() }));
+      items.sort((a, b) => (b._ts || 0) - (a._ts || 0));
+      localStorage.setItem("vlackvault_comparisons_v3", JSON.stringify(items));
+    });
+
+    // 2. Cada vez que guardes o borres en tu Panel Admin, sincronizar con Firebase
+    const origSetItem = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function (key, value) {
+      origSetItem(key, value);
+
+      if (key === "vlackvault_products_v3" || key === "vlackvault_comparisons_v3") {
+        const colRef = key === "vlackvault_products_v3" ? PRODUCTS_COL : COMPARISONS_COL;
+        try {
+          const arr = JSON.parse(value);
+          if (!Array.isArray(arr)) return;
+          const now = Date.now();
+          arr.forEach((item, idx) => {
+            if (!item || !item.id) return;
+            setDoc(doc(colRef, String(item.id)), {
+              ...item,
+              _ts: item._ts || (now - idx)
+            }, { merge: true }).catch(() => {});
+          });
+        } catch (e) {}
+      }
+    };
+
+    // Función auxiliar global para borrar en la nube si se requiere
+    window.vvDeleteFromCloud = async (type, id) => {
+      const colName = type === "product" ? "products" : "comparisons";
+      await deleteDoc(doc(db, colName, String(id)));
+    };
+  </script>
 </body>
 </html>
